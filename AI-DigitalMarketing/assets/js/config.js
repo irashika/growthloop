@@ -25,7 +25,7 @@ window.TGL_CONFIG = {
       fullName: "AI + Digital Marketing — 50-Day Earning Program",
       price: 1999,          // all-inclusive price (GST included)
       regularPrice: null,   // e.g. 4999 to show a strike-through price; null hides it
-      razorpay: "https://razorpay.me/@thegrowthloop?amount=UQXm6JwtQ1bplHyCJN9ubQ%3D%3D"
+      razorpay: "https://razorpay.me/@thegrowthloop?amount=EPec5evqGoRk2C8icWNJlQ%3D%3D"
     }
   }
 };
