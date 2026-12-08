@@ -450,3 +450,24 @@
     $$(".reveal").forEach(function (el) { el.classList.add("in"); });
   }
 })();
+
+/* Testimonials: dots for the mobile swipe carousel */
+(function () {
+  var grid = document.getElementById("t-grid"), dots = document.querySelector(".t-dots");
+  if (!grid || !dots) return;
+  var cards = grid.querySelectorAll(".t-card");
+  cards.forEach(function (card, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", "Testimonial " + (i + 1));
+    b.addEventListener("click", function () { grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft - 20, behavior: "smooth" }); });
+    dots.appendChild(b);
+  });
+  var btns = dots.querySelectorAll("button");
+  function mark() {
+    var best = 0, d = Infinity;
+    cards.forEach(function (c, i) { var x = Math.abs(c.getBoundingClientRect().left - grid.getBoundingClientRect().left - 20); if (x < d) { d = x; best = i; } });
+    btns.forEach(function (b, i) { b.setAttribute("aria-current", i === best ? "true" : "false"); });
+  }
+  var t; grid.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true });
+  mark();
+})();
