@@ -440,3 +440,28 @@ html.no-scroll .sticky-cta, html.no-scroll .wa-float { display: none; }
 }
 
 .footer .legal-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:14px}.footer .legal-links a{color:var(--text);text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
+
+/* Testimonials */
+.t-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.t-card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.t-card blockquote { margin: 0; line-height: 1.65; color: var(--ink); font-size: .98rem; }
+.t-card blockquote::before { content: "\201C"; display: block; font: 800 2.4rem/1 var(--font-display); color: var(--accent); margin-bottom: 4px; }
+.theme-mc .t-card blockquote::before { color: #0b7a47; }
+.t-card figcaption strong { display: block; color: var(--ink); font-size: 1rem; }
+.t-card figcaption span { display: block; font-size: .875rem; color: var(--ink-muted); margin-top: 2px; }
+.t-toggle { display: none; }
+.t-dots { display: none; }
+@media (max-width: 768px) {
+  /* Mobile: swipe carousel, one card at a time with the next one peeking */
+  #testimonials { overflow: hidden; }
+  #testimonials .container { padding-left: 20px; padding-right: 20px; }
+  .t-grid { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; margin: 0 -20px; padding: 4px 20px 8px; scroll-padding: 0 20px; }
+  .t-grid::-webkit-scrollbar { display: none; }
+  .t-card { flex: 0 0 86%; scroll-snap-align: start; }
+  .t-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+  .t-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: var(--light-line); cursor: pointer; transition: width .2s, background .2s; }
+  .t-dots button[aria-current="true"] { width: 22px; background: var(--accent); }
+  .theme-mc .t-dots button[aria-current="true"] { background: #0b7a47; }
+}
+@media (min-width: 769px) { .t-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
