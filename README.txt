@@ -19,3 +19,15 @@ Please confirm before going live
   - Course details (50 days, hybrid, Rs 1,999 incl. GST) come from your funnel folders.
   - "23+ local businesses" and "3,000+ students" are taken from your existing sites.
   - Privacy / Terms / Refund pages are not included yet; add links in the footer.
+
+SEO (Dec 2026)
+- robots.txt and sitemap.xml are in the root. Add every new page to sitemap.xml.
+- Google Tag Manager GTM-TVBSPWNP is in every page's <head> and after <body>. It loads GA4 (G-QG8WB2614N).
+  The page scripts detect GTM and then do NOT load GA4 a second time; they only queue their events
+  (generate_lead, begin_checkout, purchase) for it. The Meta Pixel is still loaded by the page scripts.
+- "in Tamil" appears in the course page titles, descriptions, H2s, the "Which language" FAQ and the Course schema
+  (inLanguage). When the courses expand to other languages, update those places.
+- Preview images: /og-home.jpg, /og-aidm.jpg, /og-masterclass.jpg, /og-agency.jpg (1200x630).
+- MarketingAgency: pricing, reviews and FAQ are written into the HTML for Google, and js/main.js re-renders
+  them from its lists. If you change a review, plan or FAQ in js/main.js, also update the HTML and the FAQ schema
+  in <head>.
