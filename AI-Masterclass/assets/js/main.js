@@ -81,11 +81,16 @@
     window.fbq("track", "PageView");
   }
   if (GA_ID) {
-    var gs = document.createElement("script"); gs.async = true; gs.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
-    document.head.appendChild(gs);
+    /* Google Tag Manager (in <head>) already loads GA4 and counts page views.
+       Then we only queue our own events for it; otherwise load GA4 directly. */
+    var viaGtm = (window.dataLayer || []).some(function (e) { return e && e["gtm.start"]; });
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date()); window.gtag("config", GA_ID);
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    if (!viaGtm) {
+      var gs = document.createElement("script"); gs.async = true; gs.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+      document.head.appendChild(gs);
+      window.gtag("js", new Date()); window.gtag("config", GA_ID);
+    }
   }
   if (course) track("ViewContent", { content_name: course.name, content_ids: [course.id], value: course.price, currency: "INR" });
 
