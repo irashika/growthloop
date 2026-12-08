@@ -64,7 +64,8 @@ p { margin: 0 0 1em; }
 .header .container { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
 .logo-mark { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: var(--accent-ink); font-size: .85rem; }
-.logo img { height: 34px; width: auto; }
+.logo img { height: 28px; width: auto; }
+@media (max-width: 560px) { .logo img { height: 22px; } }
 .header-link { font-size: .9rem; color: var(--muted); text-decoration: none; display: none; }
 .header-link:hover { color: var(--text); }
 @media (min-width: 640px) { .header-link { display: inline-flex; align-items: center; gap: 6px; } }
@@ -436,3 +437,5 @@ html.no-scroll .sticky-cta, html.no-scroll .wa-float { display: none; }
   .ty-steps .btn { width: 100%; }
   .ty-steps .cta-row .btn { width: 100%; }
 }
+
+.footer .legal-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:14px}.footer .legal-links a{color:var(--text);text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
