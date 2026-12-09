@@ -17,7 +17,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=17">
+  <link rel="stylesheet" href="../assets/css/style.css?v=18">
 <style>
   [hidden]{display:none!important}
   .spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:tyspin .9s linear infinite;margin:6px 0 18px}
@@ -217,7 +217,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script src="../assets/js/config.js?v=2"></script>
 <script src="../assets/js/main.js?v=15"></script>
-<script src="../assets/js/ticket.js?v=6"></script>
+<script src="../assets/js/ticket.js?v=7"></script>
 <script>
 (function () {
   var CFG = window.TGL_CONFIG;
@@ -273,7 +273,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
     show("paid");
     if (window.TGL_TICKET) window.TGL_TICKET({ first: first, course: course.name, sub: "50 Days Challenge · in Tamil · Hybrid",
-      amount: $("p-amount").textContent, id: r.paymentId || "", when: r.paidAt ? r.paidAt + " IST" : "" });
+      amount: $("p-amount").textContent, id: r.paymentId || "", when: r.paidAt ? r.paidAt + " IST" : "",
+      quiet: /[?&]printed=1/.test(location.search) });
     /* Meta Pixel "Purchase", once per payment */
     try {
       var key = "tgl_purchase_" + ref;
