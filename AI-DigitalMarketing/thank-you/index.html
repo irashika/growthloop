@@ -10,14 +10,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Complete your enrolment | TheGrowthLoop</title>
+  <title>Your enrolment | TheGrowthLoop</title>
   <link rel="icon" href="/favicon.png" type="image/png">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#05070d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=12">
+  <link rel="stylesheet" href="../assets/css/style.css?v=17">
 <style>
   [hidden]{display:none!important}
   .spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:tyspin .9s linear infinite;margin:6px 0 18px}
@@ -40,6 +40,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-check-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
@@ -100,22 +101,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- 2) Paid -->
       <section class="st" id="st-paid" hidden>
         <span class="pill"><svg><use href="#i-check-c"/></svg> Payment confirmed</span>
-        <h1 style="margin-top:16px">You're in<span id="p-name"></span>!</h1>
-        <p style="color:var(--muted)">Your seat in <b id="p-course" style="color:var(--text)">your course</b> is confirmed.<span id="p-start"></span></p>
 
-        <div class="receipt" aria-label="Payment receipt">
-          <div class="r"><span>Amount paid</span><b><span id="p-amount" style="color:var(--text)"></span> <small style="color:var(--muted);font-weight:500">(incl. GST)</small></b></div>
-          <div class="r"><span>Payment ID</span><b><span class="mono" id="p-id"></span><button class="copy" type="button" id="p-copy">Copy</button></b></div>
-          <div class="r" id="p-when-row"><span>Paid on</span><b id="p-when"></b></div>
+        <div class="tk" id="tk">
+          <div class="tk-printer" aria-hidden="true"><span class="tk-led"></span></div>
+          <div class="tk-clip">
+            <div class="tk-ticket" role="group" aria-label="Your enrolment ticket">
+              <div class="tk-head"><img src="/assets/logo.webp" alt="TheGrowthLoop" width="133" height="18"><span class="tk-admit">Enrolment ticket</span></div>
+              <div class="tk-hero">
+                <span class="tk-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+                <h1>Thank you<span id="p-name"></span>!</h1>
+                <p>Your seat is confirmed.<span id="p-start"></span></p>
+              </div>
+              <div class="tk-perf" aria-hidden="true"></div>
+              <div class="tk-course"><small>Course</small><b id="p-course">Your course</b><span>50 Days Challenge · in Tamil · Hybrid</span></div>
+              <div class="tk-grid">
+                <div><small>Amount paid</small><b><span id="p-amount"></span> <em>incl. GST</em></b></div>
+                <div><small>Status</small><span class="tk-tag">Confirmed</span></div>
+                <div class="span2"><small>Payment ID</small><b class="mono"><span id="p-id"></span><button class="copy" type="button" id="p-copy">Copy</button></b></div>
+                <div class="span2" id="p-when-row"><small>Paid on</small><b id="p-when"></b></div>
+              </div>
+              <div class="tk-bars" id="tk-bars" aria-hidden="true"></div>
+              <p class="tk-foot">THEGROWTHLOOP.LIVE</p>
+            </div>
+          </div>
+          <p class="tk-cap" id="tk-cap" aria-live="polite">Printing your ticket…</p>
+          <div class="tk-actions"><button class="btn btn-primary" type="button" id="tk-dl"><svg><use href="#i-dl"/></svg> Download ticket</button></div>
         </div>
 
         <ol class="ty-steps">
           <li>
             <span class="n">1</span>
             <div>
-              <h3>Join the community group</h3>
-              <p id="p-group-text">We'll add you to the cohort community group on WhatsApp shortly.</p>
-              <a class="btn btn-wa" id="p-group" href="https://wa.me/919791996349" target="_blank" rel="noopener" hidden><svg><use href="#i-wa"/></svg> Join the community group</a>
+              <h3>Join your WhatsApp group &amp; classroom</h3>
+              <p id="p-group-text">Our team will add you to your batch's <b style="color:var(--text)">WhatsApp group</b> and send your <b style="color:var(--text)">classroom invite</b> within <b style="color:var(--text)">1 hour</b> (9 AM – 9 PM). If you paid after 9 PM, you'll get them by 10 AM the next day.</p>
+              <p>👥 <b style="color:var(--text)">WhatsApp group:</b> class updates, live class links and doubt support.<br>🎓 <b style="color:var(--text)">Classroom:</b> all recorded lessons and resources. Click the invite and create your account.</p>
+              <p>Please save our number <b style="color:var(--text)">+91 97919 96349</b> so our messages reach you.</p>
+              <a class="btn btn-wa" id="p-group" href="https://wa.me/919791996349" target="_blank" rel="noopener" hidden><svg><use href="#i-wa"/></svg> Join the WhatsApp group now</a>
             </div>
           </li>
           <li>
@@ -194,8 +215,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </main>
 
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/config.js?v=2"></script>
+<script src="../assets/js/main.js?v=15"></script>
+<script src="../assets/js/ticket.js?v=2"></script>
 <script>
 (function () {
   var CFG = window.TGL_CONFIG;
@@ -235,7 +257,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function showPaid(r) {
     var first = r.firstName || (lead.name || "").split(" ")[0];
     $("p-name").textContent = first ? ", " + first : "";
-    $("p-course").textContent = r.course || course.fullName;
+    $("p-course").textContent = course.name;
     $("p-amount").textContent = "₹" + Number(r.amount || course.price).toLocaleString("en-IN");
     $("p-id").textContent = r.paymentId || "";
     if (r.paidAt) $("p-when").textContent = r.paidAt + " IST"; else $("p-when-row").hidden = true;
@@ -243,7 +265,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (r.startDate) $("p-start").textContent = " Your programme starts on " + r.startDate + ".";
     if (r.groupLink) {
       $("p-group").href = r.groupLink; $("p-group").hidden = false;
-      $("p-group-text").textContent = "Tap the button to join your cohort's WhatsApp community.";
     }
     $("p-copy").addEventListener("click", function () {
       var done = function () { $("p-copy").textContent = "Copied"; setTimeout(function () { $("p-copy").textContent = "Copy"; }, 1800); };
@@ -251,6 +272,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       else done();
     });
     show("paid");
+    if (window.TGL_TICKET) window.TGL_TICKET({ first: first, course: course.name, sub: "50 Days Challenge · in Tamil · Hybrid",
+      amount: $("p-amount").textContent, id: r.paymentId || "", when: r.paidAt ? r.paidAt + " IST" : "" });
     /* Meta Pixel "Purchase", once per payment */
     try {
       var key = "tgl_purchase_" + ref;
