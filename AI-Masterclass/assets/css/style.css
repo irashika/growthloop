@@ -525,3 +525,14 @@ html.no-scroll .sticky-cta, html.no-scroll .wa-float { display: none; }
 @media (prefers-reduced-motion: reduce) { .tk-ticket { transform: none; animation: none; } .tk-actions { opacity: 1; transform: none; } }
 .field.field-check input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 2px 0 0; border: 0; border-radius: 4px; background: none; box-shadow: none; -webkit-appearance: checkbox; appearance: auto; }
 .field.field-check input[type="checkbox"][aria-invalid="true"] { outline: 2px solid #ff8a8d; outline-offset: 2px; }
+
+/* Receipt printed on the course page right after payment (then the thank-you page) */
+.tk.static .tk-ticket { animation: none; transform: none; }
+.tko { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; background: rgba(3,6,14,.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); overflow-y: auto; animation: tko-in .25s ease-out; }
+@keyframes tko-in { from { opacity: 0; } }
+.tko-card { position: relative; width: 100%; max-width: 440px; background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--line-2); border-radius: 24px; padding: 22px 18px 18px; }
+.tko .pill { display: flex; width: max-content; margin: 0 auto 4px; }
+.tko .tk-hero h1 { color: #0b1020; font-size: clamp(1.5rem, 6vw, 1.9rem); margin: 0 0 4px; line-height: 1.15; }
+.tko .tk { margin-top: 10px; }
+.tko .tk-actions { gap: 10px; flex-wrap: wrap; }
+.tko-next { display: block; text-align: center; color: var(--muted); font-size: .82rem; margin: 12px 0 0; min-height: 1.2em; }
