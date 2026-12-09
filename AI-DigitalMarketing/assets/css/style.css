@@ -63,7 +63,6 @@ p { margin: 0 0 1em; }
 .header { position: relative; z-index: 5; }
 .header .container { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
-.logo-mark { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: var(--accent-ink); font-size: .85rem; }
 .logo img { height: 28px; width: auto; }
 @media (max-width: 560px) { .logo img { height: 22px; } }
 .header-link { font-size: .9rem; color: var(--muted); text-decoration: none; display: none; }
@@ -170,7 +169,7 @@ p { margin: 0 0 1em; }
 
 /* cards grid */
 .grid { display: grid; gap: 16px; }
-@media (min-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 640px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 980px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; transition: border-color .2s, transform .2s; }
 .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); transform: translateY(-3px); }
@@ -449,7 +448,6 @@ html.no-scroll .sticky-cta, html.no-scroll .wa-float { display: none; }
 .theme-mc .t-card blockquote::before { color: #0b7a47; }
 .t-card figcaption strong { display: block; color: var(--ink); font-size: 1rem; }
 .t-card figcaption span { display: block; font-size: .875rem; color: var(--ink-muted); margin-top: 2px; }
-.t-toggle { display: none; }
 .t-dots { display: none; }
 @media (max-width: 768px) {
   /* Mobile: swipe carousel, one card at a time with the next one peeking */
