@@ -176,13 +176,14 @@
       if (DOMAIN_FIX[dom]) return "Did you mean " + v.split("@")[0] + "@" + DOMAIN_FIX[dom] + "?";
       return "";
     },
-    profile: function (v) { return v ? "" : "Please choose one option."; }
+    profile: function (v) { return v ? "" : "Please choose one option."; },
+    wa_ok: function (checked) { return checked ? "" : "Please tick to confirm this number is on WhatsApp. We use it to add you to your class group."; }
   };
 
   function validateField(el) {
     var fn = VALIDATORS[el.name];
     if (!fn) return true;
-    var msg = fn(el.value);
+    var msg = fn(el.type === "checkbox" ? el.checked : el.value);
     setError(el, msg);
     return !msg;
   }
@@ -231,7 +232,7 @@
     var p = {
       action: "create_order", source: course.id,
       name: lead.name, phone: lead.phone, email: lead.email, profile: lead.profile,
-      page: lead.page, website: form.elements.tgl_hp && form.elements.tgl_hp.checked ? "1" : ""
+      waConfirmed: lead.waConfirmed ? "Yes" : "No", page: lead.page, website: form.elements.tgl_hp && form.elements.tgl_hp.checked ? "1" : ""
     };
     ATTR_KEYS.forEach(function (k) { p[k] = lead[k] || ""; });
     return p;
@@ -354,7 +355,7 @@
 
   var submitting = false;
   if (form && course) {
-    var fields = ["name", "phone", "email", "profile"].map(function (n) { return form.elements[n]; });
+    var fields = ["name", "phone", "email", "profile", "wa_ok"].map(function (n) { return form.elements[n]; }).filter(Boolean);
 
     /* Phone: while typing allow only digits, spaces, "+" and "-";
        normalise (+91 / leading 0 removed) and format as "98765 43210" when leaving the field */
@@ -374,9 +375,9 @@
 
     fields.forEach(function (el) {
       /* validate when leaving a field (once the user has typed something) */
-      el.addEventListener("blur", function () { if (el.value.trim() || el.getAttribute("aria-invalid")) validateField(el); });
+      if (el.type !== "checkbox") el.addEventListener("blur", function () { if (el.value.trim() || el.getAttribute("aria-invalid")) validateField(el); });
       /* re-check live once a field has shown an error */
-      el.addEventListener(el.tagName === "SELECT" ? "change" : "input", function () {
+      el.addEventListener(el.tagName === "SELECT" || el.type === "checkbox" ? "change" : "input", function () {
         if (el.getAttribute("aria-invalid") === "true") validateField(el);
       });
     });
@@ -402,6 +403,7 @@
         phone: "+91" + cleanPhone(phoneEl.value),
         email: form.elements.email.value.trim().toLowerCase().slice(0, 120),
         profile: form.elements.profile.value,
+        waConfirmed: !!(form.elements.wa_ok && form.elements.wa_ok.checked),
         course: course.name, price: course.price,
         page: window.location.pathname, ts: new Date().toISOString()
       };
