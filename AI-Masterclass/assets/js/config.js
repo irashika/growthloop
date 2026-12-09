@@ -30,7 +30,7 @@ window.TGL_CONFIG = {
     mc: {
       id: "mc",
       name: "AI Masterclass",
-      fullName: "AI Masterclass — Make Money Online (50 Days)",
+      fullName: "AI Masterclass — 50 Days Challenge (in Tamil)",
       price: 1999,          // all-inclusive price (GST included)
       regularPrice: null,   // e.g. 4999 to show a strike-through price; null hides it
       razorpay: "https://razorpay.me/@thegrowthloop?amount=UQXm6JwtQ1bplHyCJN9ubQ%3D%3D" /* the payment page learners are sent to */

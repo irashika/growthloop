@@ -1,0 +1,103 @@
+/* TheGrowthLoop – enrolment ticket on the thank-you page (print animation, confetti, download as image) */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function bars(seed) {
+    var box = $("tk-bars"); if (!box) return;
+    box.innerHTML = "";
+    var s = String(seed || "TGL");
+    for (var i = 0; i < 46; i++) {
+      var c = s.charCodeAt(i % s.length) + i * 7;
+      var b = document.createElement("i");
+      b.style.width = (1 + (c % 3)) + "px";
+      if (c % 5 === 0) b.style.opacity = ".0";
+      box.appendChild(b);
+    }
+  }
+
+  function confetti(host) {
+    if (reduce || !host) return;
+    var cv = document.createElement("canvas"); cv.className = "tk-confetti"; host.appendChild(cv);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.offsetWidth, H = cv.offsetHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    var ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+    var accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#2f6bff";
+    var cols = [accent, "#ffd54a", "#ff6b8b", "#4fd1c5", "#ffffff", "#8b7bff"];
+    var parts = [];
+    for (var i = 0; i < 140; i++) {
+      var left = i % 2 === 0;
+      parts.push({ x: left ? 30 : W - 30, y: 40, vx: (left ? 1 : -1) * (2 + Math.random() * 5), vy: -3 - Math.random() * 6,
+        r: 3 + Math.random() * 4, c: cols[i % cols.length], a: Math.random() * 6, va: (Math.random() - .5) * .3, sq: Math.random() > .5 });
+    }
+    var t0 = performance.now();
+    (function frame(t) {
+      var k = (t - t0) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      parts.forEach(function (p) {
+        p.vy += .18; p.vx *= .992; p.x += p.vx; p.y += p.vy; p.a += p.va;
+        ctx.save(); ctx.globalAlpha = Math.max(0, 1 - k / 3); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
+        if (p.sq) ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); else { ctx.beginPath(); ctx.arc(0, 0, p.r / 1.4, 0, 6.3); ctx.fill(); }
+        ctx.restore();
+      });
+      if (k < 3.2) requestAnimationFrame(frame); else cv.remove();
+    })(t0);
+  }
+
+  /* Draw the ticket on a canvas and save it as a PNG (no external libraries) */
+  function download(d) {
+    var W = 1080, H = 1720, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var x = cv.getContext("2d");
+    var accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#2f6bff";
+    var font = function (w, s) { return w + " " + s + "px Inter, Arial, sans-serif"; };
+    x.fillStyle = document.body.classList.contains("theme-mc") ? "#06120c" : "#070b18"; x.fillRect(0, 0, W, H);
+    var px = 90, py = 90, pw = W - 180, ph = H - 180;
+    x.fillStyle = "#fffdf8"; x.beginPath();
+    if (x.roundRect) x.roundRect(px, py, pw, ph, 28); else x.rect(px, py, pw, ph);
+    x.fill();
+    function draw(logo) {
+      var y = py + 80;
+      if (logo) { var lh = 46, lw = logo.width * lh / logo.height; x.drawImage(logo, px + 70, y - 40, lw, lh); }
+      x.textAlign = "right"; x.fillStyle = "#6b748a"; x.font = font(800, 24); x.fillText("ENROLMENT TICKET", px + pw - 70, y);
+      x.textAlign = "center";
+      y += 120; x.fillStyle = accent; x.beginPath(); x.arc(W / 2, y, 52, 0, 6.3); x.fill();
+      x.strokeStyle = "#fff"; x.lineWidth = 10; x.lineCap = "round"; x.lineJoin = "round"; x.beginPath(); x.moveTo(W / 2 - 22, y + 2); x.lineTo(W / 2 - 4, y + 20); x.lineTo(W / 2 + 26, y - 16); x.stroke();
+      y += 130; x.fillStyle = "#0b1020"; x.font = font(800, 64); x.fillText("Thank you" + (d.first ? ", " + d.first : "") + "!", W / 2, y);
+      y += 60; x.fillStyle = "#56627a"; x.font = font(500, 34); x.fillText("Your seat is confirmed.", W / 2, y);
+      y += 70; x.setLineDash([14, 12]); x.strokeStyle = "#d6dbe6"; x.lineWidth = 4; x.beginPath(); x.moveTo(px, y); x.lineTo(px + pw, y); x.stroke(); x.setLineDash([]);
+      x.textAlign = "left";
+      var row = function (label, value, yy, size) { x.fillStyle = "#8a93a8"; x.font = font(700, 24); x.fillText(label.toUpperCase(), px + 70, yy); x.fillStyle = "#0b1020"; x.font = font(800, size || 40); x.fillText(value, px + 70, yy + 52); };
+      y += 90; row("Course", d.course, y, 46);
+      x.fillStyle = "#56627a"; x.font = font(500, 30); x.fillText(d.sub, px + 70, y + 98);
+      y += 190; row("Amount paid", d.amount + " (incl. GST)", y);
+      y += 140; row("Payment ID", d.id, y, 36);
+      if (d.when) { y += 140; row("Paid on", d.when, y, 36); }
+      y += 150; x.fillStyle = "#e3f7ec"; x.beginPath(); if (x.roundRect) x.roundRect(px + 70, y - 46, 290, 70, 35); else x.rect(px + 70, y - 46, 290, 70); x.fill();
+      x.fillStyle = "#0b7a47"; x.font = font(800, 32); x.fillText("●  CONFIRMED", px + 100, y);
+      y += 90; var s = String(d.id || "TGL"), bx = px + 120;
+      for (var i = 0; i < 60 && bx < px + pw - 120; i++) { var c = s.charCodeAt(i % s.length) + i * 7, w = 3 + (c % 3) * 3; if (c % 5) { x.fillStyle = "#0b1020"; x.fillRect(bx, y, w, 90); } bx += w + 5; }
+      x.textAlign = "center"; x.fillStyle = "#8a93a8"; x.font = font(600, 26); x.fillText("thegrowthloop.live", W / 2, y + 140);
+      cv.toBlob(function (blob) {
+        if (!blob) return;
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+        a.download = "TGL-ticket-" + (d.id || "enrolment") + ".png"; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      }, "image/png");
+    }
+    var img = new Image(); img.onload = function () { draw(img); }; img.onerror = function () { draw(null); }; img.src = "/assets/logo.webp";
+  }
+
+  /* Called by the thank-you page once the payment is verified */
+  window.TGL_TICKET = function (d) {
+    var tk = $("tk"); if (!tk) return;
+    bars(d.id);
+    var finish = function () {
+      tk.classList.add("done");
+      $("tk-cap").textContent = "Your ticket is ready 🎉";
+      confetti(tk);
+    };
+    if (reduce) finish(); else setTimeout(finish, 3000);
+    var btn = $("tk-dl");
+    if (btn) btn.addEventListener("click", function () { download(d); });
+  };
+})();
