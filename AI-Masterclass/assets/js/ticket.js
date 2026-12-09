@@ -87,12 +87,62 @@
     var img = new Image(); img.onload = function () { draw(img); }; img.onerror = function () { draw(null); }; img.src = "/assets/logo.webp";
   }
 
+
+  /* ---------- Printing sound (generated in the browser, no audio files) ----------
+     Browsers only allow sound after the person has tapped/clicked. If sound is blocked,
+     the receipt simply prints silently. If they touch the screen while it prints,
+     the "ding" at the end still plays. */
+  var AC = window.AudioContext || window.webkitAudioContext, ac = null;
+  function audio() {
+    if (!AC) return null;
+    if (!ac) { try { ac = new AC(); } catch (e) { return null; } }
+    if (ac.state === "suspended") { try { ac.resume(); } catch (e) { /* ignore */ } }
+    return ac;
+  }
+  ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { audio(); }, { passive: true, once: true });
+  });
+  function canPlay() { return ac && ac.state === "running" && !document.hidden; }
+
+  /* Real printer sound (assets/sounds/printer.mp3), loaded as soon as the page knows the payment is confirmed */
+  var printerBuf = null;
+  function loadPrinter() {
+    var c = audio(); if (!c || printerBuf || !window.fetch) return;
+    fetch("/assets/sounds/printer.mp3").then(function (r) { return r.arrayBuffer(); }).then(function (data) {
+      return new Promise(function (ok, bad) { c.decodeAudioData(data, ok, bad); });
+    }).then(function (buf) { printerBuf = buf; }).catch(function () { /* no sound, receipt still prints */ });
+  }
+  function printSound(tries) {
+    tries = tries || 0;
+    if (!printerBuf && tries < 6) { setTimeout(function () { printSound(tries + 1); }, 100); return; }  /* still loading */
+    if (!canPlay() || !printerBuf) return;
+    var src = ac.createBufferSource(), g = ac.createGain();
+    src.buffer = printerBuf; g.gain.value = 0.8; src.connect(g); g.connect(ac.destination); src.start();
+  }
+  function ding() {                                /* bright "cling" with the confetti */
+    if (!canPlay()) return;
+    var c = ac, t = c.currentTime + .01, out = c.createGain(); out.gain.value = .32; out.connect(c.destination);
+    [[2093, 1, 1.4], [3136, .55, 1.1], [4186, .3, .8], [5274, .18, .5]].forEach(function (p, i) {
+      var o = c.createOscillator(); o.type = "sine"; o.frequency.value = p[0];
+      var g = c.createGain(), st = t + i * .012;
+      g.gain.setValueAtTime(.0001, st); g.gain.exponentialRampToValueAtTime(p[1], st + .004);
+      g.gain.exponentialRampToValueAtTime(.0001, st + p[2]); o.connect(g); g.connect(out); o.start(st); o.stop(st + p[2] + .05);
+    });
+    /* second, softer "cling" a moment later, like a bell ringing out */
+    var o2 = c.createOscillator(), g2 = c.createGain(), t2 = t + .14; o2.type = "sine"; o2.frequency.value = 2637;
+    g2.gain.setValueAtTime(.0001, t2); g2.gain.exponentialRampToValueAtTime(.5, t2 + .004); g2.gain.exponentialRampToValueAtTime(.0001, t2 + 1.2);
+    o2.connect(g2); g2.connect(out); o2.start(t2); o2.stop(t2 + 1.3);
+  }
+
+
   /* Called by the thank-you page once the payment is verified */
   window.TGL_TICKET = function (d) {
     var tk = $("tk"); if (!tk) return;
+    loadPrinter();
     bars(d.id);
     var finish = function () {
       tk.classList.add("done");
+      ding();
       $("tk-cap").textContent = "Your receipt is ready 🎉";
       confetti(tk);
     };
@@ -106,7 +156,8 @@
       try { window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); }
       catch (e) { window.scrollTo(0, y); }                 /* older phones */
     };
-    if (reduce) { finish(); setTimeout(goNext, 1200); } else { setTimeout(finish, 3000); setTimeout(goNext, 4600); }
+    if (reduce) { finish(); setTimeout(goNext, 1200); }
+    else { setTimeout(printSound, 350); setTimeout(finish, 3000); setTimeout(goNext, 4600); }
     var btn = $("tk-dl");
     if (btn) btn.addEventListener("click", function () { download(d); });
   };
