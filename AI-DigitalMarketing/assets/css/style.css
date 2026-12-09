@@ -465,3 +465,63 @@ html.no-scroll .sticky-cta, html.no-scroll .wa-float { display: none; }
   .theme-mc .t-dots button[aria-current="true"] { background: #0b7a47; }
 }
 @media (min-width: 769px) { .t-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+
+/* WhatsApp confirmation tick (enrol form) */
+.field-check .check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: .86rem; line-height: 1.45; color: var(--text); font-weight: 400; }
+.field-check .check strong { color: var(--ink-strong, inherit); font-weight: 700; }
+.field-check input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); cursor: pointer; }
+.theme-mc .field-check input[type="checkbox"] { accent-color: #12c27a; }
+.field-check input[aria-invalid="true"] { outline: 2px solid #ff8a8d; outline-offset: 2px; }
+
+/* ===== Thank-you page: enrolment ticket that "prints" out ===== */
+.tk { position: relative; margin: 18px auto 4px; max-width: 400px; }
+.tk-printer { position: relative; z-index: 2; height: 30px; margin: 0 -14px; border-radius: 14px;
+  background: linear-gradient(180deg, #2a3350, #151b2e 60%, #0b1020); border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 10px 24px -10px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.18); }
+.tk-printer::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 7px; height: 5px; border-radius: 4px; background: #05070d; box-shadow: inset 0 2px 3px rgba(0,0,0,.9); }
+.tk-led { position: absolute; right: 14px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: tk-blink .5s steps(2) infinite; }
+.tk.done .tk-led { animation: none; }
+@keyframes tk-blink { 50% { opacity: .25; } }
+.tk-clip { position: relative; z-index: 1; margin-top: -8px; padding: 0 2px 22px; overflow: hidden; }
+.tk-ticket { position: relative; background: #fffdf8; color: #0b1020; border-radius: 0 0 4px 4px; padding: 22px 22px 18px;
+  box-shadow: 0 24px 40px -22px rgba(0,0,0,.75); transform: translateY(-101%);
+  animation: tk-print 2.6s cubic-bezier(.3,.05,.25,1) .35s forwards; }
+.tk-ticket::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+  background: linear-gradient(-45deg, transparent 7px, #fffdf8 0) 0 0 / 14px 10px repeat-x, linear-gradient(45deg, transparent 7px, #fffdf8 0) 0 0 / 14px 10px repeat-x; }
+@keyframes tk-print {
+  0% { transform: translateY(-101%); } 12% { transform: translateY(-86%); } 20% { transform: translateY(-82%); }
+  34% { transform: translateY(-62%); } 42% { transform: translateY(-58%); } 58% { transform: translateY(-34%); }
+  66% { transform: translateY(-30%); } 86% { transform: translateY(-3%); } 100% { transform: translateY(0); } }
+.tk-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tk-head img { height: 18px; width: auto; }
+.tk-admit { font: 800 .62rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: #6b748a; border: 1px dashed #c9cfdc; border-radius: 99px; padding: 6px 9px; white-space: nowrap; }
+.tk-hero { text-align: center; padding: 18px 0 14px; }
+.tk-ok { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); margin-bottom: 10px; box-shadow: 0 8px 18px -8px var(--accent); }
+.tk-ok svg { width: 22px; height: 22px; }
+.ty-card .tk-hero h1 { color: #0b1020; font-size: clamp(1.5rem, 6vw, 1.9rem); margin: 0 0 4px; line-height: 1.15; }
+.tk-hero p { color: #56627a; font-size: .92rem; margin: 0; }
+.tk-perf { position: relative; height: 0; border-top: 2px dashed #d6dbe6; margin: 6px -22px 16px; }
+.tk-perf::before, .tk-perf::after { content: ""; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--card-2); }
+.tk-perf::before { left: -9px; } .tk-perf::after { right: -9px; }
+.tk-course small, .tk-grid small { display: block; font: 700 .62rem/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #8a93a8; margin-bottom: 4px; }
+.tk-course b { display: block; font: 800 1.12rem/1.25 var(--font-display); color: #0b1020; }
+.tk-course span { display: block; font-size: .8rem; color: #56627a; margin-top: 2px; }
+.tk-grid { display: grid; grid-template-columns: 1fr auto; gap: 14px 16px; margin-top: 16px; }
+.tk-grid .span2 { grid-column: 1 / -1; }
+.tk-grid b { font-size: .95rem; color: #0b1020; word-break: break-all; }
+.tk-grid em { font-style: normal; font-weight: 500; font-size: .74rem; color: #6b748a; }
+.tk-grid .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86rem; }
+.tk .copy { color: #0b1020; border-color: #cfd5e2; }
+.tk-tag { display: inline-flex; align-items: center; gap: 5px; background: #e3f7ec; color: #0b7a47; font-size: .76rem; font-weight: 800; padding: 5px 10px; border-radius: 99px; }
+.tk-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #12b76a; }
+.tk-bars { display: flex; align-items: stretch; justify-content: center; gap: 2px; height: 44px; margin: 18px 0 6px; }
+.tk-bars i { display: block; background: #0b1020; border-radius: 1px; }
+.tk-foot { text-align: center; font: 600 .7rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .2em; color: #8a93a8; margin: 0; }
+.tk-cap { text-align: center; color: var(--muted); font-size: .86rem; margin: 2px 0 12px; }
+.tk-actions { display: flex; justify-content: center; opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
+.tk.done .tk-actions { opacity: 1; transform: none; }
+.tk-actions .btn svg { width: 18px; height: 18px; }
+.tk-confetti { position: absolute; left: -40px; right: -40px; top: -20px; height: calc(100% + 40px); width: calc(100% + 80px); pointer-events: none; z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .tk-ticket { transform: none; animation: none; } .tk-actions { opacity: 1; transform: none; } }
+.field.field-check input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 2px 0 0; border: 0; border-radius: 4px; background: none; box-shadow: none; -webkit-appearance: checkbox; appearance: auto; }
+.field.field-check input[type="checkbox"][aria-invalid="true"] { outline: 2px solid #ff8a8d; outline-offset: 2px; }
