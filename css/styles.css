@@ -72,7 +72,6 @@ section{padding:64px 0}
 /* hero */
 .hero{padding:44px 0 60px;background:radial-gradient(900px 400px at 85% -10%,#E3EBFF,transparent),linear-gradient(#fff,#F6F8FE);text-align:center}
 .hgrid{display:grid;justify-items:center}
-.kicker{display:inline-block;font:700 .78rem var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d);margin-bottom:14px}
 .hero h1{font-size:clamp(2.4rem,9vw,4.3rem);font-weight:800;max-width:16ch;margin:0 auto}
 .sub{margin:18px auto 0;font-size:1.1rem;max-width:52ch}
 .cta{display:flex;flex-direction:column;gap:12px;margin-top:26px}
