@@ -98,15 +98,13 @@
     };
     /* After the receipt has printed, bring the next steps (WhatsApp group & classroom) into view.
        On phones the receipt fills the screen, so people would otherwise miss them. */
-    var userMoved = false, mark = function () { userMoved = true; };
-    ["wheel", "touchmove", "keydown"].forEach(function (ev) { window.addEventListener(ev, mark, { passive: true, once: true }); });
     var goNext = function () {
-      var next = $("ty-next"); if (!next || userMoved) return;   /* never fight a person who is already scrolling */
+      var next = $("ty-next"); if (!next) return;
       var r = next.getBoundingClientRect();
-      if (r.top > window.innerHeight * 0.6) {
-        var y = window.pageYOffset + r.top - 16;
-        window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
-      }
+      if (r.top < window.innerHeight * 0.6) return;        /* the message is already on screen: don't move */
+      var y = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop) + r.top - 16);
+      try { window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); }
+      catch (e) { window.scrollTo(0, y); }                 /* older phones */
     };
     if (reduce) { finish(); setTimeout(goNext, 1200); } else { setTimeout(finish, 3000); setTimeout(goNext, 4600); }
     var btn = $("tk-dl");
