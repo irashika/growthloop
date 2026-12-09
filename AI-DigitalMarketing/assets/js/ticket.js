@@ -1,4 +1,4 @@
-/* TheGrowthLoop – enrolment ticket on the thank-you page (print animation, confetti, download as image) */
+/* TheGrowthLoop – enrolment receipt: print animation, sound, confetti, download as image (course page + thank-you page) */
 (function () {
   function $(id) { return document.getElementById(id); }
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -87,11 +87,9 @@
     var img = new Image(); img.onload = function () { draw(img); }; img.onerror = function () { draw(null); }; img.src = "/assets/logo.webp";
   }
 
-
-  /* ---------- Printing sound (generated in the browser, no audio files) ----------
-     Browsers only allow sound after the person has tapped/clicked. If sound is blocked,
-     the receipt simply prints silently. If they touch the screen while it prints,
-     the "ding" at the end still plays. */
+  /* ---------- Sound: printer.mp3 while printing, then a "cling" ----------
+     Browsers only play sound after a tap on the page. On the course page the "Pay" tap unlocks it
+     (TGL_SOUND_PREP). Where sound is blocked (often iPhone), the receipt simply prints silently. */
   var AC = window.AudioContext || window.webkitAudioContext, ac = null;
   function audio() {
     if (!AC) return null;
@@ -134,7 +132,6 @@
     o2.connect(g2); g2.connect(out); o2.start(t2); o2.stop(t2 + 1.3);
   }
 
-
   /* Course page: called inside the "Pay" tap. That tap is what lets phones (incl. iPhone) play sound later on this page. */
   window.TGL_SOUND_PREP = function () {
     var c = audio(); if (!c) return;
@@ -142,26 +139,31 @@
     loadPrinter();
   };
 
-  /* Called once the payment is verified: on the course page (prints with sound),
-     or on the thank-you page (d.quiet = already printed on the course page, so just show it) */
+  /* Bring the next steps (WhatsApp group & classroom) into view. On phones the receipt fills the screen. */
+  function goNext() {
+    var next = $("ty-next"); if (!next) return;                 /* course page: no next steps here */
+    var r = next.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.6) return;               /* already on screen: don't move */
+    var y = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop) + r.top - 16);
+    try { window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); }
+    catch (e) { window.scrollTo(0, y); }                        /* older phones */
+  }
+
+  /* Called once the payment is verified.
+     Course page: prints with sound, then d.onDone() moves on to the thank-you page.
+     Thank-you page with d.quiet: it was already printed on the course page, so just show it. */
   window.TGL_TICKET = function (d) {
     var tk = $("tk"); if (!tk) return;
-    var btn0 = $("tk-dl");
+    var btn = $("tk-dl");
+    if (btn) btn.addEventListener("click", function () { download(d); });
+    bars(d.id);
     if (d.quiet) {
-      bars(d.id); tk.classList.add("done", "static");
+      tk.classList.add("done", "static");
       $("tk-cap").textContent = "Your receipt";
-      if (btn0) btn0.addEventListener("click", function () { download(d); });
-      setTimeout(function () {
-        var next = $("ty-next"); if (!next) return;
-        var r = next.getBoundingClientRect(); if (r.top < window.innerHeight * 0.6) return;
-        var y = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop) + r.top - 16);
-        try { window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, y); }
-      }, 900);
+      setTimeout(goNext, 900);
       return;
     }
     loadPrinter();
-    if (window.AudioContext || window.webkitAudioContext) { try { audio(); } catch (e) { /* ignore */ } }
-    bars(d.id);
     var finish = function () {
       tk.classList.add("done");
       ding();
@@ -169,19 +171,7 @@
       confetti(tk);
       if (typeof d.onDone === "function") d.onDone();
     };
-    /* After the receipt has printed, bring the next steps (WhatsApp group & classroom) into view.
-       On phones the receipt fills the screen, so people would otherwise miss them. */
-    var goNext = function () {
-      var next = $("ty-next"); if (!next) return;
-      var r = next.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.6) return;        /* the message is already on screen: don't move */
-      var y = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop) + r.top - 16);
-      try { window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); }
-      catch (e) { window.scrollTo(0, y); }                 /* older phones */
-    };
     if (reduce) { finish(); setTimeout(goNext, 1200); }
     else { setTimeout(printSound, 350); setTimeout(finish, 3000); setTimeout(goNext, 4600); }
-    var btn = $("tk-dl");
-    if (btn) btn.addEventListener("click", function () { download(d); });
   };
 })();
