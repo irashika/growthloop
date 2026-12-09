@@ -80,7 +80,7 @@
       cv.toBlob(function (blob) {
         if (!blob) return;
         var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-        a.download = "TGL-ticket-" + (d.id || "enrolment") + ".png"; document.body.appendChild(a); a.click();
+        a.download = "TGL-receipt-" + (d.id || "enrolment") + ".png"; document.body.appendChild(a); a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
       }, "image/png");
     }
@@ -93,10 +93,22 @@
     bars(d.id);
     var finish = function () {
       tk.classList.add("done");
-      $("tk-cap").textContent = "Your ticket is ready 🎉";
+      $("tk-cap").textContent = "Your receipt is ready 🎉";
       confetti(tk);
     };
-    if (reduce) finish(); else setTimeout(finish, 3000);
+    /* After the receipt has printed, bring the next steps (WhatsApp group & classroom) into view.
+       On phones the receipt fills the screen, so people would otherwise miss them. */
+    var userMoved = false, mark = function () { userMoved = true; };
+    ["wheel", "touchmove", "keydown"].forEach(function (ev) { window.addEventListener(ev, mark, { passive: true, once: true }); });
+    var goNext = function () {
+      var next = $("ty-next"); if (!next || userMoved) return;   /* never fight a person who is already scrolling */
+      var r = next.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.6) {
+        var y = window.pageYOffset + r.top - 16;
+        window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+      }
+    };
+    if (reduce) { finish(); setTimeout(goNext, 1200); } else { setTimeout(finish, 3000); setTimeout(goNext, 4600); }
     var btn = $("tk-dl");
     if (btn) btn.addEventListener("click", function () { download(d); });
   };
