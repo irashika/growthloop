@@ -135,16 +135,39 @@
   }
 
 
-  /* Called by the thank-you page once the payment is verified */
+  /* Course page: called inside the "Pay" tap. That tap is what lets phones (incl. iPhone) play sound later on this page. */
+  window.TGL_SOUND_PREP = function () {
+    var c = audio(); if (!c) return;
+    try { var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) { /* ignore */ }
+    loadPrinter();
+  };
+
+  /* Called once the payment is verified: on the course page (prints with sound),
+     or on the thank-you page (d.quiet = already printed on the course page, so just show it) */
   window.TGL_TICKET = function (d) {
     var tk = $("tk"); if (!tk) return;
+    var btn0 = $("tk-dl");
+    if (d.quiet) {
+      bars(d.id); tk.classList.add("done", "static");
+      $("tk-cap").textContent = "Your receipt";
+      if (btn0) btn0.addEventListener("click", function () { download(d); });
+      setTimeout(function () {
+        var next = $("ty-next"); if (!next) return;
+        var r = next.getBoundingClientRect(); if (r.top < window.innerHeight * 0.6) return;
+        var y = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop) + r.top - 16);
+        try { window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, y); }
+      }, 900);
+      return;
+    }
     loadPrinter();
+    if (window.AudioContext || window.webkitAudioContext) { try { audio(); } catch (e) { /* ignore */ } }
     bars(d.id);
     var finish = function () {
       tk.classList.add("done");
       ding();
       $("tk-cap").textContent = "Your receipt is ready 🎉";
       confetti(tk);
+      if (typeof d.onDone === "function") d.onDone();
     };
     /* After the receipt has printed, bring the next steps (WhatsApp group & classroom) into view.
        On phones the receipt fills the screen, so people would otherwise miss them. */

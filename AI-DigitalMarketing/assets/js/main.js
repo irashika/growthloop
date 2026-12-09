@@ -295,6 +295,51 @@
     });
   }
 
+  /* Payment verified: print the receipt right here (the "Pay" tap unlocked sound on this page),
+     then continue to the thank-you page for the next steps. */
+  function showReceipt(lead, v, payId, next) {
+    if (!window.TGL_TICKET) return false;
+    var first = v.firstName || (lead.name || "").split(" ")[0];
+    var esc = function (t) { var e = document.createElement("span"); e.textContent = t; return e.innerHTML; };
+    var now = new Date(), when = v.paidAt ? v.paidAt + " IST" : now.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }) + " IST";
+    var amount = "₹" + Number(v.amount || course.price).toLocaleString("en-IN");
+    var wrap = document.createElement("div");
+    wrap.className = "tko"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", "Payment confirmed");
+    wrap.innerHTML =
+      '<div class="tko-card">' +
+        '<span class="pill">✓ Payment confirmed</span>' +
+        '<div class="tk" id="tk">' +
+          '<div class="tk-printer" aria-hidden="true"><span class="tk-led"></span></div>' +
+          '<div class="tk-clip"><div class="tk-ticket" role="group" aria-label="Your enrolment ticket">' +
+            '<div class="tk-head"><img src="/assets/logo.webp" alt="TheGrowthLoop" width="133" height="18"><span class="tk-admit">Enrolment ticket</span></div>' +
+            '<div class="tk-hero"><span class="tk-ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+              '<h1>Thank you' + (first ? ", " + esc(first) : "") + '!</h1><p>Your seat is confirmed.</p></div>' +
+            '<div class="tk-perf" aria-hidden="true"></div>' +
+            '<div class="tk-course"><small>Course</small><b>' + esc(course.name) + '</b><span>50 Days Challenge · in Tamil · Hybrid</span></div>' +
+            '<div class="tk-grid">' +
+              '<div><small>Amount paid</small><b>' + amount + ' <em>incl. GST</em></b></div>' +
+              '<div><small>Status</small><span class="tk-tag">Confirmed</span></div>' +
+              '<div class="span2"><small>Payment ID</small><b class="mono">' + esc(v.paymentId || payId || "") + '</b></div>' +
+              '<div class="span2"><small>Paid on</small><b>' + esc(when) + '</b></div>' +
+            '</div>' +
+            '<div class="tk-bars" id="tk-bars" aria-hidden="true"></div><p class="tk-foot">THEGROWTHLOOP.LIVE</p>' +
+          '</div></div>' +
+          '<p class="tk-cap" id="tk-cap" aria-live="polite">Printing your receipt…</p>' +
+          '<div class="tk-actions"><button class="btn btn-primary" type="button" id="tko-go">See next steps →</button></div>' +
+        '</div>' +
+        '<span class="tko-next" id="tko-next"></span>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    var gone = false, go = function () { if (gone) return; gone = true; next(); };
+    $("#tko-go", wrap).addEventListener("click", go);
+    window.TGL_TICKET({ first: first, course: course.name, sub: "50 Days Challenge · in Tamil · Hybrid", amount: amount, id: payId || "", when: when,
+      onDone: function () {
+        var n = 3, lab = $("#tko-next", wrap);
+        (function tick() { if (gone) return; if (n <= 0) return go(); lab.textContent = "Taking you to your next steps in " + n + "…"; n--; setTimeout(tick, 1000); })();
+      } });
+    return true;
+  }
+
   function openCheckout(o, lead) {
     var done = false, watching = false;
 
@@ -343,7 +388,12 @@
           razorpay_order_id: resp.razorpay_order_id, razorpay_payment_id: resp.razorpay_payment_id,
           razorpay_signature: resp.razorpay_signature
         }, 30000).then(
-          function () { window.location.href = thankYouUrl(ref); },
+          function (v) {
+            if (v && v.ok && v.status === "Paid" && showReceipt(lead, v, resp.razorpay_payment_id, function () {
+              window.location.href = thankYouUrl(ref + "&printed=1");
+            })) return;
+            window.location.href = thankYouUrl(ref);
+          },
           function () { window.location.href = thankYouUrl(ref); }   /* the thank-you page keeps checking */
         );
       }
@@ -413,6 +463,7 @@
       track("Lead", { content_name: course.name, value: course.price, currency: "INR" });
       track("InitiateCheckout", { content_name: course.name, content_ids: [course.id], value: course.price, currency: "INR" });
 
+      if (window.TGL_SOUND_PREP) { try { window.TGL_SOUND_PREP(); } catch (err) { /* ignore */ } }
       payBtn = $("button[type=submit]", form);
       if (payBtn && !payBtnHtml) payBtnHtml = payBtn.innerHTML;
 
