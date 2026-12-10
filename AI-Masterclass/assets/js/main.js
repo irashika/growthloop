@@ -92,6 +92,20 @@
       window.gtag("js", new Date()); window.gtag("config", GA_ID);
     }
   }
+  /* Count a lead (GA4 generate_lead + Meta Lead) only ONCE per visitor for this form:
+     remembered in the browser for 30 days, so retries, double taps and re-sends don't add up. */
+  function leadOnce(key, fire) {
+    var k = "tgl_lead_counted_" + key, now = Date.now(), store = null;
+    try { store = window.localStorage; store.setItem("tgl_t", "1"); store.removeItem("tgl_t"); } catch (e) { store = null; }
+    var mem = window.__tglLeads = window.__tglLeads || {};
+    var last = Number((store && store.getItem(k)) || mem[k] || 0);
+    if (last && now - last < 30 * 24 * 3600 * 1000) return false;
+    mem[k] = now; if (store) { try { store.setItem(k, String(now)); } catch (e) { /* ignore */ } }
+    fire(); return true;
+  }
+  function countLead() {
+    leadOnce(course.id, function () { track("Lead", { content_name: course.name, value: course.price, currency: "INR" }); });
+  }
   if (course) track("ViewContent", { content_name: course.name, content_ids: [course.id], value: course.price, currency: "INR" });
 
   /* ---------- Enrol modal ---------- */
@@ -282,9 +296,11 @@
     var pLib = loadCheckout();
     api(leadPayload(lead)).then(function (o) {
       if (o && o.ok) {
+        countLead();                         /* enrolment accepted and saved: the one "lead" for this visitor */
         return pLib.then(function () { openCheckout(o, lead); });
       }
       var code = o && o.code;
+      if (code === "ORDER_FAILED") countLead();   /* details were saved even though the payment popup can't open */
       if (code === "ALREADY_PAID") { setIdle(); showPayMessage("This number and email are already enrolled in this course. Need help? WhatsApp us."); return; }
       if (code === "TOO_MANY") { setIdle(); showPayMessage("Too many attempts. Please try again in a little while or WhatsApp us."); return; }
       if (code === "INVALID") { setIdle(); showPayMessage("Please check your details and try again."); return; }
@@ -460,7 +476,6 @@
       ATTR_KEYS.forEach(function (k) { lead[k] = attribution[k] || ""; });
 
       if (local) { try { local.setItem("tgl_lead", JSON.stringify(lead)); } catch (err) { /* ignore */ } }
-      track("Lead", { content_name: course.name, value: course.price, currency: "INR" });
       track("InitiateCheckout", { content_name: course.name, content_ids: [course.id], value: course.price, currency: "INR" });
 
       if (window.TGL_SOUND_PREP) { try { window.TGL_SOUND_PREP(); } catch (err) { /* ignore */ } }
@@ -470,6 +485,7 @@
       if (API && !LINK_ONLY) startPayment(lead);
       else {
         if (API) saveLeadQuietly(lead);   /* link mode: still record the lead as "Lead" in the sheet */
+        countLead();
         legacyPay(lead, true);            /* open the razorpay.me link inside this click */
       }    /* no Apps Script URL yet: the original payment-link flow */
     });
