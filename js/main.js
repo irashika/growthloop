@@ -32,6 +32,19 @@
       } catch (e) { /* analytics must never break the page */ }
     };
   })();
+
+  /* Count a lead (GA4 generate_lead + Meta Lead) only ONCE per visitor for this form:
+     remembered in the browser for 30 days, so retries, double taps and re-sends don't add up. */
+  function leadOnce(key, fire) {
+    var k = "tgl_lead_counted_" + key, now = Date.now(), store = null;
+    try { store = window.localStorage; store.setItem("tgl_t", "1"); store.removeItem("tgl_t"); } catch (e) { store = null; }
+    var mem = window.__tglLeads = window.__tglLeads || {};
+    var last = Number((store && store.getItem(k)) || mem[k] || 0);
+    if (last && now - last < 30 * 24 * 3600 * 1000) return false;
+    mem[k] = now; if (store) { try { store.setItem(k, String(now)); } catch (e) { /* ignore */ } }
+    fire(); return true;
+  }
+
   function waLink(t) { return 'https://wa.me/' + String(C.whatsappNumber || '').replace(/\D/g, '') + (t ? '?text=' + encodeURIComponent(t) : ''); }
 
   document.querySelectorAll('[data-wa]').forEach(function (a) {
@@ -118,7 +131,7 @@
     var lines = ['Hi TheGrowthLoop!', '', 'Name: ' + rn.v, 'WhatsApp: ' + rp.v, 'Interested in: ' + form.elements.interest.value];
     var m = form.elements.msg.value.trim(); if (m) lines.push('Message: ' + m);
     sendLead('home', { name: rn.v, phone: rp.v, interest: form.elements.interest.value, msg: m, website: form.elements.tgl_hp && form.elements.tgl_hp.checked ? '1' : '' });
-    TRK('Lead', 'generate_lead', { content_name: 'Home enquiry' });
+    leadOnce('home', function () { TRK('Lead', 'generate_lead', { content_name: 'Home enquiry' }); });
     var url = waLink(lines.join('\n')), win = window.open(url, '_blank', 'noopener');
     note.innerHTML = '';
     if (win) note.textContent = 'WhatsApp is opening. Press Send there to reach us.';
