@@ -34,6 +34,19 @@
       } catch (e) { /* analytics must never break the page */ }
     };
   })();
+
+  /* Count a lead (GA4 generate_lead + Meta Lead) only ONCE per visitor for this form:
+     remembered in the browser for 30 days, so retries, double taps and re-sends don't add up. */
+  function leadOnce(key, fire) {
+    var k = "tgl_lead_counted_" + key, now = Date.now(), store = null;
+    try { store = window.localStorage; store.setItem("tgl_t", "1"); store.removeItem("tgl_t"); } catch (e) { store = null; }
+    var mem = window.__tglLeads = window.__tglLeads || {};
+    var last = Number((store && store.getItem(k)) || mem[k] || 0);
+    if (last && now - last < 30 * 24 * 3600 * 1000) return false;
+    mem[k] = now; if (store) { try { store.setItem(k, String(now)); } catch (e) { /* ignore */ } }
+    fire(); return true;
+  }
+
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -157,7 +170,7 @@
       fetch(LEAD_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(f) }).catch(() => {});
     } catch (e) { /* never block the visitor */ }
   };
-  const guard = e => { if (!v('fName')) { e.preventDefault(); $('err').textContent = 'Please add your name so we know who to reply to.'; $('fName').focus(); return; } $('err').textContent = ''; build(); sendLead(); TRK('Lead', 'generate_lead', { content_name: 'Agency enquiry' }); const ok = $('fOk'); if (ok) ok.textContent = `Thanks ${v('fName')}! We have your details and will reply soon. You can also email us at ${EMAIL}.`; };
+  const guard = e => { if (!v('fName')) { e.preventDefault(); $('err').textContent = 'Please add your name so we know who to reply to.'; $('fName').focus(); return; } $('err').textContent = ''; build(); sendLead(); leadOnce('agency', () => TRK('Lead', 'generate_lead', { content_name: 'Agency enquiry' })); const ok = $('fOk'); if (ok) ok.textContent = `Thanks ${v('fName')}! We have your details and will reply soon. You can also email us at ${EMAIL}.`; };
   $('form').addEventListener('input', build); $('form').addEventListener('change', build);
   $('form').addEventListener('submit', e => e.preventDefault());
   build();
