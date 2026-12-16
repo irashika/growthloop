@@ -126,6 +126,7 @@
 
   /* FAQ */
   const faq = [
+    ['Do you do social media marketing for boutiques and textile showrooms?','Yes, that is our main focus. We make reels and posters for boutiques and textile showrooms across Tamil Nadu, post them on your Instagram and Facebook, and run Meta ads that bring local customers to your shop and your DMs.'],
     ['Do I need to shoot the videos myself?','Yes, your phone is enough. We tell you exactly what to shoot (close-ups, a quick try-on, your shop front) and handle all the editing.'],
     ['Is the ad budget included in ₹8,500?','No. The ad budget is paid directly to Meta from your own account, so you stay in control. For example, ₹100 a day is about ₹3,000 a month. We plan it with you.'],
     ['How soon will I get enquiries?','Once ads are live, messages usually start within the first couple of weeks. Results depend on your products, offer and budget, so we review and adjust every month.'],
