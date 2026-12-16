@@ -306,3 +306,10 @@ section{padding:72px 0}
 .hero{padding-bottom:84px}
 
 .copy{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}.lgl{display:flex;flex-wrap:wrap;gap:6px 20px}.lgl a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+/* SEO: the keyword is the H1 (small label); the big hero line is a <p> styled exactly as before */
+.hero h1.kw{font:600 .95rem/1.4 var(--text);color:var(--body);letter-spacing:0;max-width:none;margin:0 0 12px}
+.hero .h1-like{font-family:var(--head);color:var(--ink);font-size:clamp(2.5rem,8.4vw,5.1rem);font-weight:800;max-width:none;line-height:1.04;letter-spacing:-.035em;margin:0 auto}
+.hero .h1-like .ln{display:block;font:400 1em/1.08 var(--serif);font-style:italic;letter-spacing:-.01em;color:var(--ink);margin-top:2px}
+.hero .h1-like .ln i{color:var(--blue)}
+.ta-line{margin:10px 0 0;font-size:1.05rem;color:var(--body)}
