@@ -25,7 +25,7 @@ window.TGL_CONFIG = {
   closesAt: "2026-12-22T19:00:00+05:30",
 
   /* Line under the course name on the printed receipt */
-  ticketSub: "22 & 23 Dec · 7–10 PM IST · Zoom · in Tamil",
+  ticketSub: "",   /* extra line under the course name on the receipt; "" = none */
 
   /* Both passes count as one lead for GA4 / Meta. */
   leadKey: "cw",

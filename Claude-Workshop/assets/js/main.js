@@ -357,7 +357,7 @@
             '<div class="tk-hero"><span class="tk-ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
               '<h1>Thank you' + (first ? ", " + esc(first) : "") + '!</h1><p>Your seat is confirmed.</p></div>' +
             '<div class="tk-perf" aria-hidden="true"></div>' +
-            '<div class="tk-course"><small>Course</small><b>' + esc(course.name) + '</b><span>' + esc(CFG.ticketSub || "50 Days Challenge · in Tamil · Hybrid") + '</span></div>' +
+            '<div class="tk-course"><small>Course</small><b>' + esc(course.name) + '</b>' + (CFG.ticketSub ? '<span>' + esc(CFG.ticketSub) + '</span>' : '') + '</div>' +
             '<div class="tk-grid">' +
               '<div><small>Amount paid</small><b>' + amount + ' <em>incl. GST</em></b></div>' +
               '<div><small>Status</small><span class="tk-tag">Confirmed</span></div>' +
@@ -374,7 +374,7 @@
     document.body.appendChild(wrap);
     var gone = false, go = function () { if (gone) return; gone = true; next(); };
     $("#tko-go", wrap).addEventListener("click", go);
-    window.TGL_TICKET({ first: first, course: course.name, sub: (CFG.ticketSub || "50 Days Challenge · in Tamil · Hybrid"), amount: amount, id: payId || "", when: when,
+    window.TGL_TICKET({ first: first, course: course.name, sub: CFG.ticketSub || "", amount: amount, id: payId || "", when: when,
       onDone: function () {
         var n = 3, lab = $("#tko-next", wrap);
         (function tick() { if (gone) return; if (n <= 0) return go(); lab.textContent = "Taking you to your next steps in " + n + "…"; n--; setTimeout(tick, 1000); })();

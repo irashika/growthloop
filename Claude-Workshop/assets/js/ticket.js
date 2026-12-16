@@ -68,8 +68,8 @@
       x.textAlign = "left";
       var row = function (label, value, yy, size) { x.fillStyle = "#8a93a8"; x.font = font(700, 24); x.fillText(label.toUpperCase(), px + 70, yy); x.fillStyle = "#0b1020"; x.font = font(800, size || 40); x.fillText(value, px + 70, yy + 52); };
       y += 90; row("Course", d.course, y, 46);
-      x.fillStyle = "#56627a"; x.font = font(500, 30); x.fillText(d.sub, px + 70, y + 98);
-      y += 190; row("Amount paid", d.amount + " (incl. GST)", y);
+      if (d.sub) { x.fillStyle = "#56627a"; x.font = font(500, 30); x.fillText(d.sub, px + 70, y + 98); }
+      y += d.sub ? 190 : 150; row("Amount paid", d.amount + " (incl. GST)", y);
       y += 140; row("Payment ID", d.id, y, 36);
       if (d.when) { y += 140; row("Paid on", d.when, y, 36); }
       y += 150; x.fillStyle = "#e3f7ec"; x.beginPath(); if (x.roundRect) x.roundRect(px + 70, y - 46, 290, 70, 35); else x.rect(px + 70, y - 46, 290, 70); x.fill();
