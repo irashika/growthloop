@@ -534,3 +534,15 @@ html.no-scroll .sticky-cta, html.no-scroll .wa-float { display: none; }
 .tko .tk { margin-top: 10px; }
 .tko .tk-actions { gap: 10px; flex-wrap: wrap; }
 .tko-next { display: block; text-align: center; color: var(--muted); font-size: .82rem; margin: 12px 0 0; min-height: 1.2em; }
+
+/* Keyword H1 shown as the small label above the hero, and the big hero line kept as a styled paragraph (SEO: the H1 carries the keyword) */
+.hero h1.eyebrow { font-family: inherit; font-size: .74rem; font-weight: 700; line-height: normal; letter-spacing: .16em; margin: 0 0 18px; }
+.h1-like { font-family: var(--font-display); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 .5em; font-size: clamp(2.3rem, 7.2vw, 4.3rem); font-weight: 800; color: var(--text, inherit); }
+@media (max-width: 559px) {
+  .hero h1.eyebrow { font-size: .68rem; letter-spacing: .12em; margin-bottom: 14px; }
+  .h1-like { font-size: clamp(2.05rem, 9.6vw, 2.6rem); }
+}
+
+/* One Tamil-script line under the hero (SEO support, keeps the design) */
+.ta-line { font-size: .98rem; color: var(--muted); margin: -10px 0 26px; }
+@media (max-width: 559px) { .ta-line { font-size: .92rem; margin: -10px 0 20px; } }
