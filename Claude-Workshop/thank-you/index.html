@@ -115,7 +115,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <p>Your seat is confirmed.<span id="p-start"></span></p>
               </div>
               <div class="tk-perf" aria-hidden="true"></div>
-              <div class="tk-course"><small>Course</small><b id="p-course">Your course</b><span>50 Days Challenge · in Tamil · Hybrid</span></div>
+              <div class="tk-course"><small>Course</small><b id="p-course">Your course</b></div>
               <div class="tk-grid">
                 <div><small>Amount paid</small><b><span id="p-amount"></span> <em>incl. GST</em></b></div>
                 <div><small>Status</small><span class="tk-tag">Confirmed</span></div>
@@ -217,9 +217,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </main>
 
-<script src="../assets/js/config.js?v=1"></script>
-<script src="../assets/js/main.js?v=1"></script>
-<script src="../assets/js/ticket.js?v=8"></script>
+<script src="../assets/js/config.js?v=2"></script>
+<script src="../assets/js/main.js?v=2"></script>
+<script src="../assets/js/ticket.js?v=9"></script>
 <script>
 (function () {
   var CFG = window.TGL_CONFIG;
@@ -275,7 +275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       else done();
     });
     show("paid");
-    if (window.TGL_TICKET) window.TGL_TICKET({ first: first, course: course.name, sub: CFG.ticketSub,
+    if (window.TGL_TICKET) window.TGL_TICKET({ first: first, course: course.name, sub: CFG.ticketSub || "",
       amount: $("p-amount").textContent, id: r.paymentId || "", when: r.paidAt ? r.paidAt + " IST" : "",
       quiet: /[?&]printed=1/.test(location.search) });
     /* Meta Pixel "Purchase", once per payment */
