@@ -639,3 +639,6 @@ html.no-scroll .sticky-cta, html.no-scroll .wa-float { display: none; }
 .theme-cw .hc-list li, .theme-cw .price-card li { color: #ddd6cb; }
 .theme-cw .field label { color: #ddd6cb; }
 .theme-cw .hl { background: linear-gradient(90deg, #f0b48f, var(--accent-2) 45%, #d97757); -webkit-background-clip: text; background-clip: text; }
+/* Live pass button: light terracotta tint so it reads as a button on the cream card */
+.theme-cw .light .cw-pass .btn-ghost { background: #f6e6dd; color: #8f3f22; border: 1.5px solid #e2a98e; }
+.theme-cw .light .cw-pass .btn-ghost:hover { background: #f1d7c9; border-color: #c15f3c; }
