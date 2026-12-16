@@ -26,10 +26,19 @@
       if (target && parts[1] !== target) {
         parts[1] = target;
         var rest = parts.slice(2).join("/");
+        window.__tglRedirecting = true;
         location.replace("/" + target + "/" + (rest ? rest : "") + location.search + location.hash);
       }
     })();
   </script>
+  <!-- Google Tag Manager (skipped when the visitor is being redirected to the right page above,
+       so only real "Page not found" visits are counted) -->
+  <script>if (!window.__tglRedirecting) { (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TVBSPWNP'); }</script>
+  <!-- End Google Tag Manager -->
   <style>
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #f6f8ff; color: #1a1f36; text-align: center; padding: 24px; }
     h1 { font-size: 1.6rem; margin: 0 0 8px; }
@@ -38,6 +47,10 @@
   </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVBSPWNP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
   <main>
     <h1>Page not found</h1>
     <p>The page you're looking for isn't here.</p>
