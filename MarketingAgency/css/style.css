@@ -263,3 +263,8 @@ footer{padding:40px 0 36px;border-top:1px solid var(--line)}
 
 @media(min-width:561px) and (max-width:860px){.collage{height:340px}.cstat{right:7%;top:auto;bottom:0}}
 @media(min-width:861px) and (max-width:1120px){.collage{height:380px}.cchat{right:9%;top:0}.cposter{left:15%;top:2%}.cad{left:1%;top:auto;bottom:0}.cstat{right:3%;top:auto;bottom:-2%}}
+
+/* SEO: the keyword is the H1 (same pill label as before); the big hero line is a <p> styled exactly as before */
+.hero h1.tag{font-family:inherit;font-size:14px;font-weight:700;line-height:normal;letter-spacing:normal;text-wrap:wrap;max-width:none;margin:0 0 18px}
+.hero .h1-like{font-family:Sora,system-ui,sans-serif;text-wrap:balance;font-size:clamp(40px,6.6vw,86px);font-weight:800;letter-spacing:-.045em;line-height:1.02;max-width:15ch;margin:0 auto;color:var(--ink)}
+.ta-line{color:var(--mut);font-size:16px;margin:10px auto 0;max-width:56ch}
