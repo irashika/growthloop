@@ -309,3 +309,14 @@ section{padding:72px 0}
 .hero .h1-like .ln{display:block;font:400 1em/1.08 var(--serif);font-style:italic;letter-spacing:-.01em;color:var(--ink);margin-top:2px}
 .hero .h1-like .ln i{color:var(--blue)}
 .ta-line{margin:10px 0 0;font-size:1.05rem;color:var(--body)}
+
+/* Claude for Business Owners card (home, "For learners" section) */
+.prog.biz{margin-top:34px}
+.prog.biz::before{background:linear-gradient(90deg,#6d4fe0,#8f75ff)}
+.prog.biz .chip.y{background:#ece7fd;color:#4a32b8}
+.prog.biz li::before{border-color:#6d4fe0}
+.biz-main{display:flex;flex-direction:column;gap:12px}
+@media (min-width:900px){
+  .prog.biz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:40px;align-items:center}
+  .prog.biz .pf{margin-top:0;border-top:0;border-left:1px solid var(--line);padding:8px 0 8px 36px;flex-direction:column;align-items:flex-start}
+}
