@@ -133,6 +133,7 @@
   }
 
   /* Course page: called inside the "Pay" tap. That tap is what lets phones (incl. iPhone) play sound later on this page. */
+  window.TGL_CONFETTI = confetti;   /* also used by the coupon box */
   window.TGL_SOUND_PREP = function () {
     var c = audio(); if (!c) return;
     try { var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) { /* ignore */ }

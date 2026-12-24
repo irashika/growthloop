@@ -18,6 +18,9 @@
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
   function inr(n) { return "₹" + Number(n).toLocaleString("en-IN"); }
+  /* Coupon typed in the payment form. Apps Script checks it and applies the discount; the page only shows it. */
+  var COUPON = { code: "", off: 0 };
+  function eff(c) { return Math.max(1, Number(c.price) - (COUPON.off || 0)); }
   function safeStore(type) {
     try { var s = window[type]; s.setItem("__t", "1"); s.removeItem("__t"); return s; } catch (e) { return null; }
   }
@@ -43,8 +46,8 @@
     var c = CFG.courses[id];
     if (!c) return;
     course = c;
-    $$("#enrol-modal [data-price]").forEach(function (el) { el.textContent = inr(c.price); });
     $$("#enrol-modal [data-course-name]").forEach(function (el) { el.textContent = c.fullName; });
+    if (typeof couponPrices === "function") couponPrices(); else $$("#enrol-modal [data-price]").forEach(function (el) { el.textContent = inr(c.price); });
   }
   /* Registration closes automatically at CFG.closesAt (the server checks this too) */
   var closed = !!(CFG.closesAt && Date.now() >= Date.parse(CFG.closesAt));
@@ -263,13 +266,71 @@
     window.addEventListener("load", function () { loadCheckout().catch(function () {}); });
   }
 
+  /* ---------- Coupon box (payment form) ---------- */
+  var cIn = $("#f-coupon"), cBtn = $("#coupon-apply"), cMsg = $("#c-msg");
+  function couponMsg(text, kind) { if (!cMsg) return; cMsg.textContent = text || ""; cMsg.className = "coupon-msg" + (kind ? " " + kind : ""); }
+  function couponPrices() {
+    if (!course) return;
+    $$("#enrol-modal [data-price]").forEach(function (el) { el.textContent = inr(eff(course)); });
+    var sumB = $("#enrol-modal .m-summary [data-price]"), was = $("#enrol-modal .m-was");
+    if (COUPON.off) {
+      if (!was && sumB) { was = document.createElement("s"); was.className = "m-was"; sumB.parentNode.insertBefore(was, sumB); }
+      if (was) was.textContent = inr(course.price);
+    } else if (was) was.remove();
+  }
+  function clearCoupon(msg, isError) {
+    COUPON = { code: "", off: 0 };
+    if (cIn) { cIn.readOnly = false; if (!isError) cIn.value = ""; }
+    if (cBtn) { cBtn.textContent = "Apply"; cBtn.disabled = false; cBtn.classList.remove("is-remove"); }
+    couponPrices();
+    couponMsg(msg || "", isError ? "err" : "");
+  }
+  function applyCoupon() {
+    if (!cIn || !course) return;
+    var code = String(cIn.value || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 30);
+    if (!code) { couponMsg("Enter a coupon code.", "err"); cIn.focus(); return; }
+    if (!API) { couponMsg("Coupons can't be checked right now. Please WhatsApp us.", "err"); return; }
+    cBtn.disabled = true; cBtn.textContent = "Checking…"; couponMsg("");
+    api({ action: "coupon", source: course.id, code: code }, 15000).then(function (r) {
+      cBtn.disabled = false;
+      if (r && r.ok && Number(r.off) > 0) {
+        COUPON = { code: String(r.coupon || code), off: Number(r.off) };
+        cIn.value = COUPON.code; cIn.readOnly = true;
+        cBtn.textContent = "Remove"; cBtn.classList.add("is-remove");
+        couponPrices();
+        couponMsg("🎉 Coupon " + COUPON.code + " applied! You save " + inr(COUPON.off) + ".", "ok");
+        celebrate();
+      } else {
+        cBtn.textContent = "Apply";
+        couponMsg(r && r.code === "COUPON_ENDED" ? "Sorry, this coupon has reached its limit." : "Invalid coupon code. Please check and try again.", "err");
+      }
+    }).catch(function () {
+      cBtn.disabled = false; cBtn.textContent = "Apply";
+      couponMsg("Couldn't check the code. Please check your internet and try again.", "err");
+    });
+  }
+  function celebrate() {
+    var sum = $("#enrol-modal .m-summary");
+    if (sum) { sum.classList.remove("pop"); void sum.offsetWidth; sum.classList.add("pop"); }
+    if (window.TGL_CONFETTI) {
+      var host = document.createElement("div"); host.className = "cb-confetti-host"; document.body.appendChild(host);
+      try { window.TGL_CONFETTI(host); } catch (e) { /* ignore */ }
+      setTimeout(function () { host.remove(); }, 3600);
+    }
+  }
+  if (cBtn) cBtn.addEventListener("click", function () { if (COUPON.code) clearCoupon("Coupon removed."); else applyCoupon(); });
+  if (cIn) {
+    cIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (!COUPON.code) applyCoupon(); } });
+    cIn.addEventListener("input", function () { if (cMsg && cMsg.classList.contains("err")) couponMsg(""); });
+  }
+
   function thankYouUrl(extra) {
     var base = document.body.getAttribute("data-thankyou") || "thank-you/";
-    return base + "?c=" + encodeURIComponent(course.id) + (extra || "");
+    return base + "?c=" + encodeURIComponent(course.id) + (COUPON.off ? "&off=" + COUPON.off : "") + (extra || "");
   }
   function leadPayload(lead) {
     var p = {
-      action: "create_order", source: course.id,
+      action: "create_order", source: course.id, coupon: COUPON.code || "",
       name: lead.name, phone: lead.phone, email: lead.email, profile: lead.profile,
       waConfirmed: lead.waConfirmed ? "Yes" : "No", page: lead.page, website: form.elements.tgl_hp && form.elements.tgl_hp.checked ? "1" : ""
     };
@@ -327,6 +388,13 @@
       var code = o && o.code;
       if (code === "ORDER_FAILED") countLead();   /* details were saved even though the payment popup can't open */
       if (code === "ALREADY_PAID") { setIdle(); showPayMessage("This number and email are already enrolled in this course. Need help? WhatsApp us."); return; }
+      if (code === "COUPON_ENDED" || code === "COUPON_INVALID") {
+        setIdle();           /* restore the button first, then put the full price on it */
+        clearCoupon(code === "COUPON_ENDED" ? "Sorry, this coupon has just reached its limit." : "This coupon code isn't valid.", true);
+        if (payBtn) payBtnHtml = payBtn.innerHTML;
+        showPayMessage("The coupon could not be applied, so the full price applies: " + inr(course.price) + ". Tap pay again to continue.");
+        return;
+      }
       if (code === "CLOSED") { setIdle(); showPayMessage("Registrations for this workshop are closed. WhatsApp us to join the next batch."); return; }
       if (code === "TOO_MANY") { setIdle(); showPayMessage("Too many attempts. Please try again in a little while or WhatsApp us."); return; }
       if (code === "INVALID") { setIdle(); showPayMessage("Please check your details and try again."); return; }
@@ -496,17 +564,17 @@
         email: form.elements.email.value.trim().toLowerCase().slice(0, 120),
         profile: form.elements.profile.value,
         waConfirmed: !!(form.elements.wa_ok && form.elements.wa_ok.checked),
-        course: course.name, price: course.price,
+        course: course.name, price: eff(course),
         page: window.location.pathname, ts: new Date().toISOString()
       };
       ATTR_KEYS.forEach(function (k) { lead[k] = attribution[k] || ""; });
 
       if (local) { try { local.setItem("tgl_lead", JSON.stringify(lead)); } catch (err) { /* ignore */ } }
-      track("InitiateCheckout", { content_name: course.name, content_ids: [course.id], value: course.price, currency: "INR" });
+      track("InitiateCheckout", { content_name: course.name, content_ids: [course.id], value: eff(course), currency: "INR" });
 
       if (window.TGL_SOUND_PREP) { try { window.TGL_SOUND_PREP(); } catch (err) { /* ignore */ } }
       payBtn = $("button[type=submit]", form);
-      if (payBtn && !payBtnHtml) payBtnHtml = payBtn.innerHTML;
+      if (payBtn) payBtnHtml = payBtn.innerHTML;   /* re-read each time: the price on the button can change (plan switch, coupon) */
 
       if (API && !LINK_ONLY) startPayment(lead);
       else {
@@ -522,7 +590,7 @@
     if (!ev.persisted || !form) return;
     var btn = $("button[type=submit]", form);
     submitting = false;
-    if (btn && btn.disabled) { btn.disabled = false; btn.innerHTML = "Proceed to pay " + (course ? inr(course.price) : ""); }
+    if (btn && btn.disabled) { btn.disabled = false; btn.innerHTML = "Proceed to pay " + (course ? inr(eff(course)) : ""); }
   });
 
   /* ---------- Sticky mobile CTA ---------- */
