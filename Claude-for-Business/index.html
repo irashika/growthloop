@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
   <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "Course",
@@ -494,6 +494,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </select>
         <span class="field-error" id="e-profile" aria-live="polite"></span>
       </div>
+      <div class="field cb-coupon">
+        <label for="f-coupon">Coupon code <span class="opt">(optional)</span></label>
+        <div class="coupon-row">
+          <input id="f-coupon" name="coupon" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="Enter coupon code" aria-describedby="c-msg">
+          <button type="button" class="btn coupon-apply" id="coupon-apply">Apply</button>
+        </div>
+        <span class="coupon-msg" id="c-msg" role="status" aria-live="polite"></span>
+      </div>
       <button class="btn btn-primary btn-block" type="submit">Proceed to pay <span data-price>₹2,999</span> <svg><use href="#i-lock"/></svg></button>
       <p class="m-foot"><svg width="13" height="13"><use href="#i-lock"/></svg> Secure payment via Razorpay · UPI, cards, netbanking · GST included</p>
       <p class="m-foot">By continuing, you agree that we may contact you on WhatsApp and email about your registration. We use your details only for this.</p>
@@ -502,7 +510,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/ticket.js?v=9"></script>
-<script src="assets/js/main.js?v=1"></script>
+<script src="assets/js/ticket.js?v=10"></script>
+<script src="assets/js/main.js?v=2"></script>
 </body>
 </html>
