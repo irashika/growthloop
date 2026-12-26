@@ -33,6 +33,18 @@
   /* ---------- Free syllabus form ---------- */
   var form = $("#syl-form");
   if (!form) return;
+
+  /* Hero "Get free syllabus" button: scroll to the form and put the cursor in the Name box */
+  $$("[data-syl-cta]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var target = form.hidden ? ($("#syl-done") || form) : form;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      if (history.replaceState) history.replaceState(null, "", "#syllabus");
+      if (!form.hidden) setTimeout(function () { try { $("#s-name", form).focus({ preventScroll: true }); } catch (err) { $("#s-name", form).focus(); } }, reduce ? 0 : 650);
+    });
+  });
   var PDF = "/free-syllabus.pdf", PDF_NAME = "TheGrowthLoop-Claude-for-Business-Syllabus.pdf";
   var nameEl = $("#s-name", form), phoneEl = $("#s-phone", form), btn = $("button[type=submit]", form);
   var msg = $("#s-msg", form), done = $("#syl-done");
