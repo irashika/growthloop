@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /free-syllabus.pdf
 
 Sitemap: https://thegrowthloop.live/sitemap.xml
