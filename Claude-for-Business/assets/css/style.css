@@ -695,3 +695,33 @@ html.no-scroll .sticky-cta, html.no-scroll .wa-float { display: none; }
 @media (prefers-reduced-motion: reduce) { .m-summary.pop { animation: none; } }
 .cb-confetti-host { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
 .cb-confetti-host .tk-confetti { left: 0; right: 0; top: 0; width: 100%; height: 100%; }
+
+/* ---------- TGL2026 offer line + free syllabus form (Claude for Business) ---------- */
+.cb-offer{background:linear-gradient(90deg,#2a1f5c,#3b2a86 50%,#2a1f5c);border-bottom:1px solid rgba(179,161,255,.25)}
+.cb-offer-btn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;width:100%;font:inherit;font-size:.88rem;font-weight:600;color:#f1eefb;background:none;border:0;padding:10px 14px;cursor:pointer;text-align:center}
+.cb-offer-btn .code,.cb-offer-line .code{font-family:var(--font-display),monospace;letter-spacing:.06em;background:#f5c04a;color:#1a1300;padding:2px 8px;border-radius:6px;font-weight:800}
+.cb-offer-btn .off{color:#ffe08a}
+.cb-offer-hint{font-size:.74rem;font-weight:600;color:#cfc4ff;border:1px solid rgba(207,196,255,.35);border-radius:999px;padding:2px 9px}
+.cb-offer-btn:hover .cb-offer-hint{border-color:#cfc4ff}
+.cb-offer-line{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin:14px auto 0;font:inherit;font-size:.92rem;font-weight:700;color:#3d2a9e;background:#ece7fd;border:1.5px dashed #b3a1ff;border-radius:12px;padding:9px 14px;cursor:pointer}
+.cb-offer-line .cb-offer-hint{color:#5a3fd0;border-color:#c9bcf7}
+.cb-offer[hidden],.cb-offer-line[hidden]{display:none}
+
+.cb-syl{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;background:var(--bg-2);color:var(--text);border:1px solid var(--line-2);border-radius:24px;padding:36px;position:relative;overflow:hidden}
+.cb-syl::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 260px at 0% 0%,var(--glow),transparent 70%);opacity:.6;pointer-events:none}
+.cb-syl>*{position:relative}
+.cb-syl h2{margin:0 0 10px}
+.cb-syl p{color:var(--muted);margin:0 0 14px}
+.cb-syl ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.cb-syl ul li{display:flex;gap:8px;align-items:flex-start;color:#d9d4ec;font-size:.92rem}
+.cb-syl ul svg{width:18px;height:18px;flex:none;color:var(--accent-2);margin-top:2px}
+.cb-syl .tag{color:var(--accent-2)!important}
+.cb-syl-form,.cb-syl-done{background:var(--card);border:1px solid var(--line-2);border-radius:18px;padding:22px}
+.cb-syl-form .field label{color:#d9d4ec}
+.cb-syl-note{display:block;font-size:.76rem;color:var(--muted);margin-top:10px;text-align:center}
+.cb-syl-done{text-align:center}
+.cb-syl-done .big{font-family:var(--font-display);font-size:1.25rem;font-weight:800;margin:0 0 6px;color:var(--text)}
+.cb-syl-done p{margin:0 0 16px}
+.cb-syl .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:820px){.cb-syl{grid-template-columns:1fr;padding:24px 18px;gap:22px}}
+.cb-offer-btn .nw,.cb-offer-line .nw{white-space:nowrap}
