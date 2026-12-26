@@ -45,9 +45,11 @@
   function setPass(id) {
     var c = CFG.courses[id];
     if (!c) return;
+    var changed = !!(course && course.id !== id);
     course = c;
     $$("#enrol-modal [data-course-name]").forEach(function (el) { el.textContent = c.fullName; });
     if (typeof couponPrices === "function") couponPrices(); else $$("#enrol-modal [data-price]").forEach(function (el) { el.textContent = inr(c.price); });
+    if (changed && typeof recheckCoupon === "function") recheckCoupon();   /* a coupon may work on one plan only */
   }
   /* Registration closes automatically at CFG.closesAt (the server checks this too) */
   var closed = !!(CFG.closesAt && Date.now() >= Date.parse(CFG.closesAt));
@@ -307,6 +309,29 @@
     }).catch(function () {
       cBtn.disabled = false; cBtn.textContent = "Apply";
       couponMsg("Couldn't check the code. Please check your internet and try again.", "err");
+    });
+  }
+  /* Plan changed while a coupon was applied: ask the server again for the new plan */
+  function recheckCoupon() {
+    if (!COUPON.code || !course || !API) return;
+    var code = COUPON.code, src = course.id;
+    COUPON = { code: code, off: 0 };
+    couponPrices();
+    if (cBtn) cBtn.disabled = true;
+    couponMsg("Checking the coupon for this plan…");
+    api({ action: "coupon", source: src, code: code }, 15000).then(function (r) {
+      if (!course || course.id !== src) return;
+      if (cBtn) cBtn.disabled = false;
+      if (r && r.ok && Number(r.off) > 0) {
+        COUPON = { code: String(r.coupon || code), off: Number(r.off) };
+        couponPrices();
+        couponMsg("🎉 Coupon " + COUPON.code + " applied! You save " + inr(COUPON.off) + ".", "ok");
+      } else {
+        clearCoupon(r && r.code === "COUPON_ENDED" ? "Sorry, this coupon has reached its limit." : "Coupon " + code + " doesn't work on this plan, so it was removed.", true);
+      }
+    }).catch(function () {
+      if (!course || course.id !== src) return;
+      clearCoupon("Couldn't check the coupon for this plan. Please apply it again.", true);
     });
   }
   function celebrate() {
