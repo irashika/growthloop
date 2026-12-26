@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
   <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "Course",
@@ -213,6 +213,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="topbar"><span class="dot" aria-hidden="true"></span>Claude for Business Owners<span class="hide-sm"> · in Tamil</span> · Recorded or Live one-to-one · from <span data-price-of="cbr">₹2,999</span></div>
+<div class="cb-offer" data-offer-ends="2027-01-01T00:00:00+05:30" hidden><button type="button" class="cb-offer-btn" data-copy-code="TGL2026"><span>🎉 Use <b class="code">TGL2026</b> for <b class="off">₹1,000 OFF</b> <span class="nw">· Ends 31 Dec</span></span><span class="cb-offer-hint">Tap to copy</span></button></div>
+<script>(function(){var e=document.querySelector(".cb-offer");if(e&&Date.now()<Date.parse(e.getAttribute("data-offer-ends")))e.hidden=false;})();</script>
 
 <header class="header">
   <div class="container">
@@ -317,6 +319,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
+  <!-- FREE SYLLABUS -->
+  <section class="section light" id="syllabus">
+    <div class="container">
+      <div class="cb-syl reveal">
+        <div>
+          <span class="tag">Free syllabus</span>
+          <h2>Get the full syllabus, free</h2>
+          <p>A 10-page PDF with everything inside the course, so you can decide before you pay.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>All 15 topics, in 4 phases</li>
+            <li><svg><use href="#i-check"/></svg>What you'll have built after each phase</li>
+            <li><svg><use href="#i-check"/></svg>Live practicals and homework for every topic</li>
+            <li><svg><use href="#i-check"/></svg>The final project: one customer's journey, from ad to sale</li>
+          </ul>
+        </div>
+        <div>
+          <form class="cb-syl-form" id="syl-form" novalidate>
+            <div class="hp" aria-hidden="true"><label for="s-website">Website</label><input id="s-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="field">
+              <label for="s-name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input id="s-name" name="name" type="text" autocomplete="name" enterkeyhint="next" required maxlength="60" placeholder="e.g. Priya Raman" data-err="se-name" aria-describedby="se-name">
+              <span class="field-error" id="se-name" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="s-phone">WhatsApp number <span class="req" aria-hidden="true">*</span></label>
+              <div class="phone-wrap"><span>+91</span><input id="s-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="go" required maxlength="16" placeholder="98765 43210" data-err="se-phone" aria-describedby="se-phone"></div>
+              <span class="field-error" id="se-phone" aria-live="polite"></span>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit"><svg><use href="#i-doc"/></svg> Download free syllabus</button>
+            <span class="field-error" id="s-msg" aria-live="polite"></span>
+            <span class="cb-syl-note">Free. We'll use your number only to share course details.</span>
+          </form>
+          <div class="cb-syl-done" id="syl-done" hidden>
+            <p class="big">🎉 Your syllabus is downloading</p>
+            <p>If it didn't start, tap the button below.</p>
+            <a class="btn btn-primary btn-block" href="/free-syllabus.pdf" download="TheGrowthLoop-Claude-for-Business-Syllabus.pdf"><svg><use href="#i-doc"/></svg> Open the syllabus (PDF)</a>
+            <span class="cb-syl-note">Questions? <a href="https://wa.me/919791996349" target="_blank" rel="noopener" data-wa="Hi TGL, I downloaded the Claude for Business Owners syllabus and have a question." style="color:inherit;font-weight:600">WhatsApp us</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- WHO -->
   <section class="section">
     <div class="container">
@@ -341,6 +386,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="tag">Choose your plan</span>
         <h2>Learn at your pace, or build it together</h2>
         <p>One-time payment. Prices include GST.</p>
+        <button type="button" class="cb-offer-line" data-offer-ends="2027-01-01T00:00:00+05:30" data-copy-code="TGL2026" hidden><span>🏷️ Use <b class="code">TGL2026</b> for ₹1,000 OFF <span class="nw">· Ends 31 Dec</span></span><span class="cb-offer-hint">Tap to copy</span></button>
       </div>
       <div class="cw-passes reveal">
         <div class="cw-pass">
@@ -512,5 +558,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="assets/js/config.js?v=1"></script>
 <script src="assets/js/ticket.js?v=10"></script>
 <script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/offer.js?v=1"></script>
 </body>
 </html>
