@@ -136,7 +136,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div>
               <h3>Get your lessons</h3>
               <p id="p-group-text">Within <b style="color:var(--text)">1 hour</b> (9 AM – 9 PM) we'll WhatsApp you your <b style="color:var(--text)">lesson access</b> and <b style="color:var(--text)">community link</b>. If you paid after 9 PM, you'll get them by 10 AM the next day.</p>
-              <p>🎓 <b style="color:var(--text)">Recorded:</b> start with Phase 1, at your own pace.<br>🤝 <b style="color:var(--text)">Live one-to-one:</b> we'll also fix your 5 session times with you on WhatsApp.</p>
+              <p>🎓 <b style="color:var(--text)">Recorded:</b> start with Phase 1, at your own pace.<br>🤝 <b style="color:var(--text)">Live one-to-one:</b> book your 5 session times with the button below. It takes a minute.</p>
+              <a class="btn btn-primary" id="p-book" href="../book/" style="margin:4px 0 14px" hidden><svg width="18" height="18"><use href="#i-live"/></svg> Book your live sessions</a>
               <p>Please save our number <b style="color:var(--text)">+91 97919 96349</b> so our messages reach you.</p>
               <a class="btn btn-wa" id="p-group" href="https://wa.me/919791996349" target="_blank" rel="noopener" hidden><svg><use href="#i-wa"/></svg> Join the WhatsApp group now</a>
             </div>
@@ -217,7 +218,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </main>
 
-<script src="../assets/js/config.js?v=2"></script>
+<script src="../assets/js/config.js?v=3"></script>
 <script src="../assets/js/main.js?v=4"></script>
 <script src="../assets/js/ticket.js?v=10"></script>
 <script>
@@ -276,6 +277,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(r.paymentId).then(done, function () {});
       else done();
     });
+    if (course.id === "cbl") $("p-book").hidden = false;
     show("paid");
     if (window.TGL_TICKET) window.TGL_TICKET({ first: first, course: course.name, sub: CFG.ticketSub || "",
       amount: $("p-amount").textContent, id: r.paymentId || "", when: r.paidAt ? r.paidAt + " IST" : "",
