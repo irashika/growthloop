@@ -23,48 +23,109 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="stylesheet" href="../assets/css/style.css?v=5">
 <style>
   [hidden]{display:none!important}
-  .bk-card{max-width:680px}
-  .bk-lead{color:var(--muted);margin:10px 0 0}
-  .bk-form{margin-top:24px}
-  .bk-msg{margin:6px 0 16px;padding:12px 14px;border-radius:12px;font-size:.92rem;border:1px solid rgba(255,138,138,.35);background:rgba(255,90,90,.08);color:#ffc9c9}
+  body.bk{min-height:100vh;display:flex;flex-direction:column}
+  .bk main{flex:1;position:relative;padding:8px 0 40px}
+  .bk main::before{content:"";position:absolute;inset:0 0 auto;height:420px;background:radial-gradient(560px 300px at 50% 0%,var(--glow),transparent 70%);opacity:.5;pointer-events:none}
+  .bk .container{position:relative;max-width:720px}
+  .bk-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .bk-tag{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+
+  /* steps */
+  .bk-steps{list-style:none;display:flex;gap:8px;padding:0;margin:6px 0 18px}
+  .bk-steps li{flex:1;display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:var(--muted);min-width:0}
+  .bk-steps li::before{content:attr(data-n);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:800;border:1.5px solid var(--line-2);color:var(--muted);background:transparent}
+  .bk-steps li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bk-steps li[aria-current="step"]{color:var(--text)}
+  .bk-steps li[aria-current="step"]::before{background:var(--accent);border-color:var(--accent);color:#fff}
+  .bk-steps li.done::before{content:"✓";background:rgba(109,79,224,.18);border-color:var(--accent);color:var(--accent-2)}
+  .bk-steps li+li{position:relative}
+  @media (max-width:380px){.bk-steps li span{display:none}.bk-steps li[aria-current="step"] span{display:inline}}
+
+  /* card */
+  .bk-card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line-2);border-radius:22px;padding:24px 18px 22px;box-shadow:0 30px 80px -40px rgba(0,0,0,.6)}
+  @media (min-width:600px){.bk-card{padding:34px 34px 30px}}
+  .bk-card h1{font-size:clamp(1.65rem,6.2vw,2.35rem);line-height:1.12;margin:0}
+  .bk-lead{color:var(--muted);margin:10px 0 0;font-size:.98rem}
+  .bk-lead b{color:var(--text)}
+  .bk-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 4px}
+  .bk-feat{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+  .bk-feat svg{width:20px;height:20px;color:var(--accent-2)}
+  .bk-feat b{font-size:.86rem;line-height:1.25}
+  .bk-feat span{font-size:.74rem;color:var(--muted);line-height:1.3}
+
+  .bk-form{margin-top:22px}
+  .bk-input{position:relative}
+  .bk-input .pre{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;pointer-events:none}
+  .bk-input input{padding-left:50px!important}
+  .bk-msg{margin:4px 0 16px;padding:12px 14px;border-radius:12px;font-size:.92rem;line-height:1.5;border:1px solid rgba(255,138,138,.35);background:rgba(255,90,90,.08);color:#ffd2d2}
   .bk-msg.info{border-color:var(--line-2);background:rgba(255,255,255,.04);color:var(--text)}
   .bk-msg a{color:#fff;font-weight:700}
+  .bk-full{width:100%}
+  .bk-note{color:var(--muted);font-size:.84rem;margin:12px 0 0;line-height:1.5}
+  .bk-note a{color:var(--text)}
+
+  /* loading */
   .spin{width:40px;height:40px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:bkspin .9s linear infinite;margin:6px 0 16px}
   @keyframes bkspin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
-  .bk-h2{font-size:1.05rem;font-weight:700;margin:0 0 10px;padding-top:24px;font-family:var(--font-display);color:var(--text)}
-  #done-days{list-style:none;padding-left:0}
-  .bk-h2 small{display:block;font-family:var(--font-body);font-weight:500;color:var(--muted);font-size:.86rem;margin-top:2px}
+
+  /* picker */
   fieldset{border:0;margin:0;padding:0;min-width:0}
   legend{padding:0}
-  .bk-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-  .bk-day,.bk-time{font:inherit;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:12px;cursor:pointer;min-height:48px;transition:border-color .15s,background .15s}
-  .bk-day{padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
-  .bk-day b{font-size:1.15rem}
-  .bk-day span{font-size:.76rem;color:var(--muted)}
+  .bk-sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:22px;margin-bottom:10px;width:100%}
+  .bk-sec b{font-family:var(--font-display);font-size:1.02rem;color:var(--text)}
+  .bk-sec small{color:var(--muted);font-size:.8rem}
+  .bk-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  @media (min-width:520px){.bk-days{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}}
+  @media (min-width:680px){.bk-days{grid-template-columns:repeat(7,minmax(0,1fr))}}
+  .bk-day,.bk-time{font:inherit;color:var(--text);background:rgba(255,255,255,.035);border:1px solid var(--line-2);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+  .bk-day{min-height:62px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15}
+  .bk-day .w{font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .bk-day .d{font-size:1.18rem;font-weight:800;font-family:var(--font-display)}
+  .bk-day .m{font-size:.68rem;color:var(--muted)}
+  .bk-day:active:not(:disabled),.bk-time:active:not(:disabled){transform:scale(.97)}
   .bk-day:hover:not(:disabled),.bk-time:hover:not(:disabled){border-color:var(--accent-2)}
-  .bk-day[aria-pressed="true"],.bk-time[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-  .bk-day[aria-pressed="true"] span{color:#ece7ff}
-  .bk-day:disabled,.bk-time:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
-  .bk-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:8px}
-  .bk-time span{white-space:nowrap}
-  .bk-time{padding:12px 14px;font-weight:600;text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center}
-  .bk-time small{font-weight:500;font-size:.75rem;color:var(--muted)}
+  .bk-day[aria-pressed="true"],.bk-time[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 10px 26px -12px var(--glow)}
+  .bk-day[aria-pressed="true"] .w,.bk-day[aria-pressed="true"] .m{color:#ece7ff}
+  .bk-day:disabled,.bk-time:disabled{opacity:.32;cursor:not-allowed}
+  .bk-day:disabled .d{text-decoration:line-through}
+  .bk-group{display:flex;align-items:center;gap:8px;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin:14px 0 8px}
+  .bk-group svg{width:16px;height:16px}
+  .bk-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bk-time{min-height:58px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  .bk-time b{font-size:.98rem;white-space:nowrap}
+  .bk-time small{font-size:.74rem;color:var(--muted);font-weight:500}
   .bk-time[aria-pressed="true"] small{color:#ece7ff}
-  .bk-group{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin:14px 0 8px}
-  .bk-sum{margin-top:22px;border:1px solid var(--line-2);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.03)}
-  .bk-sum h3{margin:0 0 6px;font-size:1rem}
-  .bk-sum ol{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:.92rem;line-height:1.75}
-  .bk-sum ol b{color:var(--text)}
-  .bk-note{color:var(--muted);font-size:.86rem;margin:12px 0 0}
-  .bk-actions{margin-top:18px}
-  .bk-actions .btn{width:100%}
-  @media (min-width:560px){.bk-actions .btn{width:auto}}
-  .bk-big{font-family:var(--font-display);font-size:1.5rem;font-weight:800;margin:2px 0}
-  .bk-meet{word-break:break-all;color:var(--text)}
+
+  .bk-sum{margin-top:20px;border:1px solid var(--line-2);border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.03)}
+  .bk-sum h3{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .bk-big{font-family:var(--font-display);font-size:1.35rem;font-weight:800;margin:4px 0 0}
+  .bk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+  .bk-chips li{font-size:.8rem;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--text);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+
+  /* sticky confirm bar */
+  .bk-bar{position:sticky;bottom:10px;z-index:5;margin-top:18px;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:rgba(21,18,31,.92);border:1px solid var(--line-2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 16px 40px -18px rgba(0,0,0,.8)}
+  .bk-bar-txt{flex:1;min-width:0;font-size:.86rem;line-height:1.3;color:var(--muted)}
+  .bk-bar-txt b{display:block;color:var(--text);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bk-bar .btn{flex:none;min-height:48px;padding:12px 18px;font-size:.95rem}
+  .bk-bar .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+  /* done */
+  .bk-ok{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(34,197,94,.14);border:1.5px solid rgba(74,222,128,.55);color:#4ade80;margin-bottom:14px}
+  .bk-ok svg{width:28px;height:28px}
+  .bk-tl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+  .bk-tl li{display:flex;align-items:center;gap:12px;font-size:.94rem}
+  .bk-tl li i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.78rem;font-weight:800;background:var(--soft);color:var(--accent-2);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+  .bk-meetrow{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .bk-meet{word-break:break-all;color:var(--text);font-weight:600}
+  .bk-copy{border:1px solid var(--line-2);background:transparent;color:var(--text);border-radius:8px;padding:6px 12px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;min-height:36px}
+  .bk-actions{display:grid;gap:10px;margin-top:20px}
+  @media (min-width:560px){.bk-actions{grid-template-columns:1fr 1fr}}
+  .bk-help{color:var(--muted);font-size:.84rem;margin:18px 4px 0;text-align:center}
+  .bk-help a{color:var(--text)}
 </style>
 </head>
-<body class="ty theme-cb">
+<body class="bk theme-cb">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVBSPWNP"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -72,33 +133,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-    <symbol id="i-check-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
   </defs>
 </svg>
 
 <header class="header">
-  <div class="container">
-    <a class="logo" href="../" aria-label="TheGrowthLoop home"><img src="../assets/logo-white-notagline.webp" alt="TheGrowthLoop logo" width="206" height="28"></a>
+  <div class="container bk-head">
+    <a class="logo" href="../" aria-label="TheGrowthLoop home"><img src="../assets/logo-white-notagline.webp" alt="TheGrowthLoop logo" width="176" height="24"></a>
+    <span class="bk-tag">Live 1:1 booking</span>
   </div>
 </header>
 
 <main>
   <div class="container">
-    <div class="ty-card bk-card">
+    <ol class="bk-steps" id="steps" aria-label="Booking steps">
+      <li data-n="1" data-step="who" aria-current="step"><span>Your details</span></li>
+      <li data-n="2" data-step="pick"><span>Pick a time</span></li>
+      <li data-n="3" data-step="done"><span>Booked</span></li>
+    </ol>
+
+    <div class="bk-card">
 
       <!-- 1) Who are you -->
       <section id="st-who">
-        <span class="pill"><svg><use href="#i-live"/></svg> Live one-to-one</span>
-        <h1 style="margin-top:16px">Book your live sessions</h1>
-        <p class="bk-lead">For students of <b style="color:var(--text)">Claude for Business Owners – Live 1:1</b>. Pick one time, and you get that time on <b style="color:var(--text)" class="js-n">5</b> days in a row, 1 hour each, on Google Meet.</p>
+        <h1>Book your live sessions</h1>
+        <p class="bk-lead">For <b>Claude for Business Owners – Live 1:1</b> students. Pick one time, and it's yours on <b class="js-n">5</b> days in a row.</p>
+        <div class="bk-feats" aria-hidden="true">
+          <div class="bk-feat"><svg><use href="#i-clock"/></svg><b><span class="js-n">5</span> × 1 hour</b><span>Days in a row</span></div>
+          <div class="bk-feat"><svg><use href="#i-user"/></svg><b>One-to-one</b><span>Your business, your doubts</span></div>
+          <div class="bk-feat"><svg><use href="#i-live"/></svg><b>Google Meet</b><span>One link for all</span></div>
+        </div>
         <form class="bk-form" id="who-form" novalidate>
           <div class="bk-msg" id="who-msg" role="alert" hidden></div>
           <div class="field">
             <label for="b-phone">WhatsApp number you paid with</label>
-            <input id="b-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98765 43210" required aria-describedby="err-phone">
+            <div class="bk-input"><span class="pre" aria-hidden="true">+91</span>
+              <input id="b-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" required aria-describedby="err-phone"></div>
             <span class="field-error" id="err-phone" aria-live="polite"></span>
           </div>
           <div class="field">
@@ -106,7 +183,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <input id="b-email" name="email" type="email" autocomplete="email" placeholder="you@gmail.com" required aria-describedby="err-email">
             <span class="field-error" id="err-email" aria-live="polite"></span>
           </div>
-          <div class="bk-actions"><button class="btn btn-primary" type="submit" id="who-btn">Show available times <svg width="18" height="18"><use href="#i-arrow"/></svg></button></div>
+          <button class="btn btn-primary bk-full" type="submit" id="who-btn">Show available times <svg width="18" height="18"><use href="#i-arrow"/></svg></button>
+          <p class="bk-note">We only use these to find your enrolment.</p>
         </form>
       </section>
 
@@ -119,61 +197,66 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- 2) Pick a time -->
       <section id="st-pick" hidden>
-        <span class="pill"><svg><use href="#i-cal"/></svg> Step 2 of 2</span>
-        <h1 style="margin-top:16px">Hi <span id="pick-name">there</span>, pick your time</h1>
-        <p class="bk-lead">Choose your <b style="color:var(--text)">first day</b> and a time. The same time is booked for <b style="color:var(--text)" class="js-n">5</b> days in a row.</p>
-        <div class="bk-msg" id="pick-msg" role="alert" hidden></div>
+        <h1>Hi <span id="pick-name">there</span>, pick your time</h1>
+        <p class="bk-lead">Choose your <b>first day</b> and a time. The same time is booked for <b class="js-n">5</b> days in a row.</p>
+        <div class="bk-msg" id="pick-msg" role="alert" hidden style="margin-top:16px"></div>
 
         <fieldset>
-          <legend class="bk-h2">1. Your first day <small>Greyed-out days don't have <span class="js-n">5</span> free days in a row.</small></legend>
+          <legend class="bk-sec"><b>1. First day</b><small id="month-label">January 2027</small></legend>
           <div class="bk-days" id="days"></div>
+          <p class="bk-note" style="margin-top:8px">Faded days don't have <span class="js-n">5</span> free days in a row.</p>
         </fieldset>
 
         <fieldset id="times-box" hidden>
-          <legend class="bk-h2">2. Your time <small>India time (IST). Each session is <span class="js-len">60</span> minutes.</small></legend>
+          <legend class="bk-sec"><b>2. Time</b><small>India time · <span class="js-len">60</span> min each</small></legend>
           <div id="times"></div>
         </fieldset>
 
         <div class="bk-sum" id="sum" hidden aria-live="polite">
           <h3>Your <span class="js-n">5</span> sessions</h3>
           <div class="bk-big" id="sum-time"></div>
-          <ol id="sum-days"></ol>
+          <ol class="bk-chips" id="sum-days"></ol>
         </div>
-        <p class="bk-note">After you confirm, you can't change the time here. To change a date later, WhatsApp us.</p>
-        <div class="bk-actions"><button class="btn btn-primary" type="button" id="book-btn" disabled>Confirm booking</button></div>
+        <p class="bk-note">To change a date later, just WhatsApp us.</p>
+
+        <div class="bk-bar">
+          <div class="bk-bar-txt" id="bar-txt" aria-live="polite"><b>Pick a day and time</b>then confirm</div>
+          <button class="btn btn-primary" type="button" id="book-btn" disabled>Confirm booking</button>
+        </div>
       </section>
 
       <!-- 3) Booked -->
       <section id="st-done" hidden>
-        <span class="pill"><svg><use href="#i-check-c"/></svg> <span id="done-pill">Booked</span></span>
-        <h1 style="margin-top:16px" id="done-title">You're booked!</h1>
+        <div class="bk-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></div>
+        <span class="pill" id="done-pill-wrap"><span id="done-pill">Booked</span></span>
+        <h1 style="margin-top:12px" id="done-title">You're booked!</h1>
         <p class="bk-lead" id="done-lead"></p>
         <div class="bk-sum">
           <h3>Every day</h3>
           <div class="bk-big" id="done-time"></div>
-          <ol id="done-days"></ol>
+          <ol class="bk-tl" id="done-days"></ol>
         </div>
         <div class="bk-sum">
           <h3>Your Google Meet link</h3>
-          <p style="margin:4px 0 0">Use the same link for every session: <a class="bk-meet" id="done-meet" href="#" target="_blank" rel="noopener"></a></p>
+          <div class="bk-meetrow"><a class="bk-meet" id="done-meet" href="#" target="_blank" rel="noopener"></a><button class="bk-copy" type="button" id="done-copy">Copy</button></div>
+          <p class="bk-note" style="margin-top:6px">Same link for every session.</p>
         </div>
-        <div class="cta-row" style="margin-top:20px">
+        <div class="bk-actions">
           <a class="btn btn-primary" id="done-join" href="#" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-live"/></svg> Open Google Meet</a>
           <a class="btn btn-ghost" id="done-gcal" href="#" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-cal"/></svg> Add to Google Calendar</a>
         </div>
-        <p class="bk-note">Need to change a date? <a href="https://wa.me/919791996349" class="js-wa" target="_blank" rel="noopener" style="color:var(--text)">WhatsApp us</a> and we'll help.</p>
+        <p class="bk-note">Need to change a date? <a href="https://wa.me/919791996349" class="js-wa" target="_blank" rel="noopener">WhatsApp us</a> and we'll help.</p>
       </section>
 
       <!-- Booking closed -->
       <section id="st-closed" hidden>
-        <span class="pill"><svg><use href="#i-cal"/></svg> Booking closed</span>
-        <h1 style="margin-top:16px">Booking is closed right now</h1>
+        <h1>Booking is closed right now</h1>
         <p class="bk-lead">Hi <span id="closed-name">there</span>, new session times aren't open at the moment. Message us on WhatsApp and we'll fix your sessions with you.</p>
-        <div class="cta-row" style="margin-top:20px"><a class="btn btn-wa js-wa" href="https://wa.me/919791996349" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-wa"/></svg> WhatsApp us</a></div>
+        <a class="btn btn-wa js-wa bk-full" style="margin-top:20px" href="https://wa.me/919791996349" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-wa"/></svg> WhatsApp us</a>
       </section>
-
-      <p style="color:var(--muted);font-size:.86rem;margin:22px 0 0">Need help? WhatsApp <a href="https://wa.me/919791996349" class="js-wa" target="_blank" rel="noopener" style="color:var(--text)">+91 97919 96349</a> or email <a href="mailto:connect@thegrowthloop.live" style="color:var(--text)">connect@thegrowthloop.live</a>.</p>
     </div>
+
+    <p class="bk-help">Need help? WhatsApp <a href="https://wa.me/919791996349" class="js-wa" target="_blank" rel="noopener">+91 97919 96349</a> · <a href="mailto:connect@thegrowthloop.live">connect@thegrowthloop.live</a></p>
   </div>
 </main>
 
@@ -188,8 +271,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var state = { phone: "", email: "", days: [], sessions: 5, length: 60, date: "", time: "", busy: false };
 
   var STATES = ["who", "loading", "pick", "done", "closed"];
+  var STEP_OF = { who: "who", loading: null, pick: "pick", done: "done", closed: "pick" };
   function show(name) {
     STATES.forEach(function (s) { $("st-" + s).hidden = s !== name; });
+    var step = STEP_OF[name];
+    if (step) {
+      var order = ["who", "pick", "done"], at = order.indexOf(step);
+      Array.prototype.forEach.call($("steps").children, function (li, i) {
+        if (i === at) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+        li.classList.toggle("done", i < at);
+      });
+    }
     var h = $("st-" + name).querySelector("h1");
     if (h && name !== "who") { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
@@ -201,6 +293,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function waLink(text) { return "https://wa.me/" + WA + (text ? "?text=" + encodeURIComponent(text) : ""); }
   function msg(id, html, info) { var el = $(id); el.innerHTML = html; el.className = "bk-msg" + (info ? " info" : ""); el.hidden = !html; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  /* "7:30 PM – 8:30 PM" -> "7:30 – 8:30 PM" */
+  function shortRange(label) {
+    var m = String(label).match(/^(\d{1,2}:\d{2}) (AM|PM) – (\d{1,2}:\d{2}) (AM|PM)$/);
+    return m && m[2] === m[4] ? m[1] + " – " + m[3] + " " + m[4] : label;
+  }
 
   function api(payload) {
     if (!API) return Promise.reject(new Error("no api"));
@@ -302,23 +399,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   /* ---------- day + time pickers ---------- */
+  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MONS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function addDays(date, n) { var x = new Date(date + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x; }
   function renderDays(days) {
     state.days = days;
     var box = $("days"); box.innerHTML = "";
-    var anyFree = false;
+    var anyFree = false, months = [];
     days.forEach(function (d) {
       var free = d.times.some(function (t) { return t.free; });
       if (free) anyFree = true;
-      var p = d.label.split(", "), dm = (p[1] || "").split(" ");
+      var x = new Date(d.date + "T12:00:00Z"), ml = MONTHS[x.getUTCMonth()] + " " + x.getUTCFullYear();
+      if (months.indexOf(ml) < 0) months.push(ml);
       var b = document.createElement("button");
       b.type = "button"; b.className = "bk-day"; b.disabled = !free;
       b.setAttribute("aria-pressed", d.date === state.date ? "true" : "false");
       b.setAttribute("aria-label", d.label + (free ? "" : ", not available"));
       b.dataset.date = d.date;
-      b.innerHTML = "<span>" + esc(p[0]) + "</span><b>" + esc(dm[0]) + "</b><span>" + esc(dm[1] || "") + "</span>";
+      b.innerHTML = '<span class="w">' + DAYS[x.getUTCDay()] + '</span><span class="d">' + x.getUTCDate() + '</span><span class="m">' + MONS[x.getUTCMonth()] + "</span>";
       b.addEventListener("click", function () { pickDay(d.date); });
       box.appendChild(b);
     });
+    $("month-label").textContent = months.join(" – ");
     if (!anyFree) msg("pick-msg", 'All times are booked right now. <a href="' + waLink("Hi TheGrowthLoop! All live session times are full. Can you help me book my sessions for Claude for Business Owners?") + '" target="_blank" rel="noopener">WhatsApp us</a> and we\'ll find a time for you.', true);
     if (state.date && !dayOf(state.date)) state.date = "";
     renderTimes();
@@ -329,18 +431,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     Array.prototype.forEach.call($("days").children, function (b) { b.setAttribute("aria-pressed", b.dataset.date === date ? "true" : "false"); });
     renderTimes();
     var first = $("times").querySelector(".bk-time:not(:disabled)");
-    if (first) first.focus();
+    if (first) { first.focus({ preventScroll: true }); $("times-box").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
   }
   function renderTimes() {
     var d = dayOf(state.date), box = $("times");
     box.innerHTML = "";
     $("times-box").hidden = !d;
     if (d) {
-      var groups = [["Morning", function (t) { return +t.time.slice(0, 2) < 12; }], ["Evening", function (t) { return +t.time.slice(0, 2) >= 12; }]];
+      var groups = [["Morning", "i-sun", function (t) { return +t.time.slice(0, 2) < 12; }], ["Evening", "i-moon", function (t) { return +t.time.slice(0, 2) >= 12; }]];
       groups.forEach(function (g) {
-        var list = d.times.filter(g[1]);
+        var list = d.times.filter(g[2]);
         if (!list.length) return;
-        var h = document.createElement("div"); h.className = "bk-group"; h.textContent = g[0]; box.appendChild(h);
+        var h = document.createElement("div"); h.className = "bk-group";
+        h.innerHTML = '<svg aria-hidden="true"><use href="#' + g[1] + '"/></svg>' + g[0]; box.appendChild(h);
         var grid = document.createElement("div"); grid.className = "bk-times"; box.appendChild(grid);
         list.forEach(function (t) {
           var b = document.createElement("button");
@@ -348,7 +451,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           b.setAttribute("aria-pressed", t.time === state.time ? "true" : "false");
           b.setAttribute("aria-label", t.label + (t.free ? "" : ", booked"));
           b.dataset.time = t.time;
-          b.innerHTML = "<span>" + esc(t.label) + "</span><small>" + (t.free ? "Free" : "Booked") + "</small>";
+          b.innerHTML = "<b>" + esc(shortRange(t.label)) + "</b><small>" + (t.free ? "Free" : "Booked") + "</small>";
           b.addEventListener("click", function () { pickTime(t.time); });
           grid.appendChild(b);
         });
@@ -361,21 +464,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     Array.prototype.forEach.call(document.querySelectorAll(".bk-time"), function (b) { b.setAttribute("aria-pressed", b.dataset.time === time ? "true" : "false"); });
     renderSummary();
   }
-  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MONS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  function addDays(date, n) { var x = new Date(date + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x; }
+  function dayText(x) { return DAYS[x.getUTCDay()] + " " + x.getUTCDate() + " " + MONS[x.getUTCMonth()]; }
   function renderSummary() {
     var d = dayOf(state.date), t = null;
     if (d) d.times.forEach(function (x) { if (x.time === state.time && x.free) t = x; });
     $("sum").hidden = !t;
     $("book-btn").disabled = !t;
-    if (!t) return;
-    $("sum-time").textContent = t.label + " IST";
+    if (!t) {
+      $("bar-txt").innerHTML = d ? "<b>Now pick a time</b>for " + esc(dayText(addDays(state.date, 0))) : "<b>Pick a day and time</b>then confirm";
+      return;
+    }
+    $("sum-time").textContent = shortRange(t.label) + " IST";
     var ol = $("sum-days"); ol.innerHTML = "";
     for (var i = 0; i < state.sessions; i++) {
-      var x = addDays(state.date, i), li = document.createElement("li");
-      li.innerHTML = "<b>" + DAYS[x.getUTCDay()] + ", " + x.getUTCDate() + " " + MONS[x.getUTCMonth()] + "</b>";
+      var li = document.createElement("li");
+      li.textContent = dayText(addDays(state.date, i));
       ol.appendChild(li);
     }
+    var first = addDays(state.date, 0), last = addDays(state.date, state.sessions - 1);
+    $("bar-txt").innerHTML = "<b>" + esc(first.getUTCDate() + " " + MONS[first.getUTCMonth()] + " – " + last.getUTCDate() + " " + MONS[last.getUTCMonth()]) + "</b>" +
+      esc(shortRange(t.label)) + " · " + state.sessions + " sessions";
   }
 
   $("book-btn").addEventListener("click", function () {
@@ -427,15 +535,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $("done-title").textContent = done ? "Your live sessions are complete" : (already ? "You're already booked" : "You're booked, " + (firstName || "there") + "!");
     $("done-lead").innerHTML = done
       ? "Thanks for attending. Need more help? WhatsApp us."
-      : "We've emailed the details to <b style=\"color:var(--text)\">" + esc(state.email) + "</b> and we'll also message you on WhatsApp. You'll get a reminder before each session.";
-    $("done-time").textContent = b.timeLabel + " IST";
+      : "We've emailed the details to <b>" + esc(state.email) + "</b> and we'll also message you on WhatsApp. You'll get a reminder before each session.";
+    $("done-time").textContent = shortRange(b.timeLabel) + " IST";
     var ol = $("done-days"); ol.innerHTML = "";
-    (b.dates || []).forEach(function (d, i) { var li = document.createElement("li"); li.innerHTML = "Session " + (i + 1) + ": <b>" + esc(d.label) + "</b>"; ol.appendChild(li); });
+    (b.dates || []).forEach(function (d, i) { var li = document.createElement("li"); li.innerHTML = "<i>" + (i + 1) + "</i><span>" + esc(d.label) + "</span>"; ol.appendChild(li); });
     $("done-meet").textContent = b.meet; $("done-meet").href = b.meet;
     $("done-join").href = b.meet; $("done-gcal").href = b.gcal;
     $("done-join").hidden = done; $("done-gcal").hidden = done;
     show("done");
   }
+  $("done-copy").addEventListener("click", function () {
+    var btn = this, link = $("done-meet").href;
+    var ok = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(ok, ok); else ok();
+  });
 
   Array.prototype.forEach.call(document.querySelectorAll(".js-wa"), function (a) { a.href = waLink(""); });
   if (!API) { msg("who-msg", "Booking opens soon. Please " + '<a href="' + waLink("Hi TheGrowthLoop! I want to book my live sessions.") + '" target="_blank" rel="noopener">WhatsApp us</a> to book.', true); }
