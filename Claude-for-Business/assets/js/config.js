@@ -22,7 +22,7 @@ window.TGL_CONFIG = {
 
   /* Live 1:1 session booking (the separate "TGL Booking" Apps Script Web app). Not a secret.
      Leave "" and the booking page asks students to WhatsApp you instead. */
-  bookingUrl: "",
+  bookingUrl: "https://script.google.com/macros/s/AKfycbxKqh40NoMivMYo0LyG-LuSnvYgzfrOwVJ1GKx4RYy_pSDP2xsoCn6odWCb2LucnoI0/exec",
 
   /* Extra line under the course name on the receipt; "" = none */
   ticketSub: "",
