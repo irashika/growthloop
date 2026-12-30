@@ -177,7 +177,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </main>
 
-<script src="../assets/js/config.js?v=3"></script>
+<script src="../assets/js/config.js?v=4"></script>
 <script>
 (function () {
   "use strict";
@@ -261,6 +261,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (ee) return emailEl.focus();
     state.phone = cleanPhone(phoneEl.value);
     state.email = emailEl.value.trim().toLowerCase();
+    if (!API) {
+      msg("who-msg", 'Online booking opens soon. For now, please <a href="' + waLink("Hi TheGrowthLoop! I want to book my live sessions for Claude for Business Owners. My number: " + state.phone) + '" target="_blank" rel="noopener">WhatsApp us</a> and we\'ll book your sessions.', true);
+      return;
+    }
     msg("who-msg", "");
     state.busy = true;
     $("loading-title").textContent = "Checking your enrolment…";
